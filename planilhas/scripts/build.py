@@ -32,7 +32,9 @@ def tel(ddd, n):
     return dict(ddd=ddd, num=n, fmt=fmt, kind=kind, wa=f'https://wa.me/55{ddd}{n}')
 cnae_nome = {'4771701':'Farmácia/drogaria','4771702':'Farmácia de manipulação','4771703':'Farmácia homeopática'}
 data = []
+EXC={'63503007','06626253','61585865','04899316'}  # Globo, Pague Menos, Raia Drogasil, Extrafarma
 for r in rows:
+    if r[11] != '4771701' or r[0] in EXC: continue
     cnpj = r[0]+r[1]+r[2]
     fant = r[4].strip(); razao = emp.get(r[0], '').strip()
     ts = [t for t in (tel(r[21], r[22]), tel(r[23], r[24])) if t]
@@ -108,10 +110,16 @@ ws2 = wb.create_sheet('Demais do PI'); write_sheet(ws2, res, 'DemaisPI')
 # Painel
 p = wb.create_sheet('Painel', 0)
 p['A1'] = 'Farmácias ativas do Piauí: painel de prospecção'; p['A1'].font = Font(bold=True, size=16, color='1F4E78')
-p['A2'] = 'Fonte: Dados Abertos CNPJ da Receita Federal, base de nov/2026. Situação cadastral ATIVA, CNAE 4771-7/01, 4771-7/02 e 4771-7/03 (principal ou secundário).'
+p['A2'] = 'Fonte: Dados Abertos CNPJ da Receita Federal, base de nov/2026. Somente drogarias ATIVAS (CNAE principal 4771-7/01). Fora: manipulação, homeopatia, Globo, Pague Menos/Extrafarma e Raia Drogasil.'
 p['A2'].font = Font(italic=True, color='595959')
 T1, T2 = 'TeresinaCelular', 'DemaisPI'
-def F(expr): return '='+'+'.join(expr.replace('{R}',t) for t in (T1,T2))
+import os, re as _re
+COLL = {h: get_column_letter(i+1) for i, h in enumerate(H)}
+SN = {T1: ("'Teresina - Celular'", len(pri)+1), T2: ("'Demais do PI'", len(res)+1)}
+def _rng(t, col):
+    if not os.environ.get('GSHEETS'): return f'{t}[{col}]'
+    sh, last = SN[t]; L = COLL[col]; return f'{sh}!${L}$2:${L}${last}'
+def F(expr): return '='+'+'.join(_re.sub(r'\{R\}\[([^\]]+)\]', lambda m: _rng(t, m.group(1)), expr) for t in (T1,T2))
 kp = [('Farmácias ativas', F('COUNTA({R}[CNPJ])')),
       ('Com celular (WhatsApp provável)', F('COUNTIF({R}[Tipo],"Celular")')),
       ('Só com fixo', F('COUNTIF({R}[Tipo],"Fixo")')),
