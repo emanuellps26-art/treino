@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Central do Emanuel</title>
-<meta name="claude:search" content="Central de trabalho pessoal para social media e gestor de tráfego, com estética retrô dos anos 2000: janelas com barra de título azul, ícones em pixel art e um personagem pixel. Mostra resumo do dia, pendências, fila de posts por cliente, banco de ideias, cadastro de clientes e o perfil próprio do criador. Uma aba de pauta pede ao Claude ideias de conteúdo com tendências pesquisadas na web e a tela de novo post escreve legendas. Lembra a área de trabalho de um computador antigo ou um perfil de rede social dos anos 2000.">
+<meta name="claude:search" content="Central de trabalho pessoal para social media e gestor de tráfego, com estética retrô dos anos 2000: janelas com barra de título azul, ícones em pixel art e um personagem pixel. Tem agenda mensal com posts, carrosséis, pendências e datas importantes por cliente, carrosséis semanais prontos slide a slide, modelos de post de cada cliente, fila de posts, banco de ideias e o perfil próprio do criador. O Claude gera pautas e carrosséis com pesquisa na web. Lembra um planner de conteúdo ou a área de trabalho de um computador antigo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
 <style>
@@ -122,6 +122,50 @@ li.done .grow>div:first-child{text-decoration:line-through;color:var(--soft)}
 .prof .bio{font-size:15px;margin:0}
 .pil{display:flex;gap:6px;flex-wrap:wrap}
 
+.calhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.calhead h3{font:34px/1 var(--vt);color:#fff;min-width:9ch;text-align:center}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin:12px 0}
+.lg{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border:1px solid #000}
+.lg.post,.ci.post{background:var(--blue2)}.lg.car,.ci.car{background:var(--ice)}.lg.tar,.ci.tar{background:#fff}.lg.ev,.ci.ev{background:#ffd23f}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cal .dw{font:10px/1.6 var(--px);color:var(--ice);padding:6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.cal button.d{all:unset;cursor:pointer;min-height:104px;padding:6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:3px;background:var(--win)}
+.cal button.d:focus-visible{outline:2px dashed var(--ice);outline-offset:-3px}
+.cal .d.out{opacity:.4}
+.cal .d.today{background:var(--deep)}
+.cal .d.sel{box-shadow:inset 0 0 0 2px var(--ice)}
+.cal .n{font:20px/1 var(--vt);color:#fff}
+.cal .d.today .n{color:var(--ice)}
+.ci{display:block;font-size:12px;line-height:1.25;padding:2px 4px;color:#04112e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid #000}
+.ci.post{color:#fff}
+.more{font-size:12px;color:var(--soft)}
+.dots{display:none;gap:3px;flex-wrap:wrap}
+.dots i{width:8px;height:8px;border:1px solid #000}
+@media(max-width:700px){.cal button.d{min-height:58px;padding:4px}.cal .ci,.cal .more{display:none}.dots{display:flex}.cal .dots i.ci{display:block;width:8px;height:8px;padding:0}.cal .dw{font-size:8px;padding:4px 2px}.toast{bottom:92px}}
+#v-clientes.on{display:flex;flex-direction:column}#v-clientes .clients{order:-1;margin-bottom:18px}
+.weeks{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.weeks button{flex:none}
+.weeks button[aria-pressed=true]{background:var(--ice);color:#04112e;border-color:#d8f4ff #2a7aa6 #2a7aa6 #d8f4ff}
+.algo{background:var(--deep);border:1px solid var(--line);padding:12px 14px;font-size:14px;margin:14px 0 0}
+.algo b{font:10px/1.6 var(--px);color:var(--ice);display:block;margin-bottom:4px}
+.slides{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.sl{flex:0 0 200px;aspect-ratio:4/5;scroll-snap-align:start;padding:16px 14px 12px;display:flex;flex-direction:column;gap:8px;border:2px solid #000;box-shadow:3px 3px 0 #000;font-family:var(--body)}
+.sl h4{margin:0;font-size:17px;line-height:1.15}
+.sl.serif h4{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:19px}
+.sl p{margin:0;font-size:13px;line-height:1.4}
+.sl .ft{margin-top:auto;font-size:13px;display:flex;justify-content:space-between;opacity:.8}
+.sl .dot{width:28px;height:6px}
+.pmeta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.pauta h3{font:30px/1 var(--vt);color:#fff;margin-bottom:10px}
+.radarn{font-size:14px;margin:0 0 12px;padding-left:10px;border-left:4px solid var(--ice)}
+.radarn a{display:inline-block;margin-right:10px}
+details{margin:10px 0}
+summary{cursor:pointer;font:11px/1.6 var(--px);color:var(--ice);min-height:32px}
+details pre{white-space:pre-wrap;font:14px/1.5 var(--body);background:#05060a;padding:12px;border:1px solid var(--line);margin:8px 0 0}
+.mods{list-style:none;padding:0;margin:10px 0 0}
+.mods li{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px dotted var(--line);font-size:14px}
+.mods li span{flex:1}
+.done-tag{background:#fff;color:#000;border-color:#fff}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;color:#000;border:2px solid #000;box-shadow:4px 4px 0 var(--blue2);padding:10px 14px;font:11px/1.6 var(--px);opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;display:flex;align-items:center;gap:10px}
 .toast.on{opacity:1}
 
@@ -145,6 +189,8 @@ li.done .grow>div:first-child{text-decoration:line-through;color:var(--soft)}
  <button data-v="hoje" aria-current="page"><svg class="ic px" data-icon="home" aria-hidden="true"></svg>Hoje</button>
  <button data-v="manu"><img class="ic px" src="img/manu.png" alt="" style="object-position:top">O Manu</button>
  <button data-v="pauta"><svg class="ic px" data-icon="star" aria-hidden="true"></svg>Pauta</button>
+ <button data-v="agenda"><svg class="ic px" data-icon="clock" aria-hidden="true"></svg>Agenda</button>
+ <button data-v="semanas"><svg class="ic px" data-icon="cal" aria-hidden="true"></svg>Semanas</button>
  <button data-v="post"><svg class="ic px" data-icon="doc" aria-hidden="true"></svg>Novo post</button>
  <button data-v="clientes"><svg class="ic px" data-icon="folder" aria-hidden="true"></svg>Clientes</button>
 </nav>
@@ -183,6 +229,7 @@ li.done .grow>div:first-child{text-decoration:line-through;color:var(--soft)}
      <form class="row" id="f-tar">
       <input id="tar-txt" placeholder="Ex.: enviar relatório de tráfego" aria-label="Nova pendência" autocomplete="off">
       <select id="tar-cli" aria-label="Cliente da pendência"></select>
+      <input type="date" id="tar-data" aria-label="Prazo da pendência" style="flex:0 1 170px">
       <button>Adicionar</button>
      </form>
      <ul class="list" id="l-tar"></ul>
@@ -239,6 +286,10 @@ li.done .grow>div:first-child{text-decoration:line-through;color:var(--soft)}
   </div>
  </div>
  <div class="win">
+  <div class="bar"><svg class="px" data-icon="star" width="22" height="22" aria-hidden="true"></svg><h2>quadros_do_manu</h2><i>_</i><i class="bx">x</i></div>
+  <div class="body"><ul class="mods" id="m-mods" style="margin-top:0"></ul></div>
+ </div>
+ <div class="win">
   <div class="bar"><svg class="px" data-icon="doc" width="22" height="22" aria-hidden="true"></svg><h2>posts_do_manu</h2><i>_</i><i class="bx">x</i></div>
   <div class="body"><ul class="list" id="l-meus" style="margin-top:0"></ul></div>
  </div>
@@ -263,12 +314,57 @@ li.done .grow>div:first-child{text-decoration:line-through;color:var(--soft)}
  <div class="ideas" id="ideas"></div>
 </section>
 
+<section class="view" id="v-agenda">
+ <div class="win">
+  <div class="bar"><svg class="px" data-icon="clock" width="22" height="22" aria-hidden="true"></svg><h2>agenda.exe</h2><i>_</i><i class="bx">x</i></div>
+  <div class="body">
+   <div class="calhead">
+    <button class="sm alt" id="cal-prev" aria-label="Mês anterior">&lt;</button>
+    <h3 id="cal-mes">mês</h3>
+    <button class="sm alt" id="cal-next" aria-label="Próximo mês">&gt;</button>
+    <button class="sm" id="cal-hoje">Hoje</button>
+    <select id="cal-cli" aria-label="Filtrar cliente" style="flex:1 1 160px;max-width:240px"></select>
+   </div>
+   <div class="legend"><span><i class="lg post"></i>post</span><span><i class="lg car"></i>carrossel pronto</span><span><i class="lg tar"></i>pendência</span><span><i class="lg ev"></i>data importante</span></div>
+   <div class="cal" id="cal" role="grid" aria-label="Calendário do mês"></div>
+  </div>
+ </div>
+ <div class="win" id="w-dia">
+  <div class="bar"><svg class="px" data-icon="cal" width="22" height="22" aria-hidden="true"></svg><h2 id="dia-t">dia</h2><i class="bx">x</i></div>
+  <div class="body">
+   <ul class="list" id="l-dia" style="margin-top:0"></ul>
+   <form class="row" id="f-ev" style="margin-top:14px">
+    <input id="ev-txt" placeholder="Ex.: aprovação do cronograma, gravação, publi" aria-label="Nova data importante" autocomplete="off">
+    <select id="ev-cli" aria-label="Cliente da data"></select>
+    <button>Adicionar</button>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-semanas">
+ <div class="win">
+  <div class="bar"><svg class="px" data-icon="cal" width="22" height="22" aria-hidden="true"></svg><h2>carrosseis_da_semana</h2><i>_</i><i class="bx">x</i></div>
+  <div class="body">
+   <div class="weeks" id="wk" role="group" aria-label="Semana"></div>
+   <div class="ptop" style="margin-top:14px">
+    <div><label for="wk-cli">Cliente</label><select id="wk-cli"></select></div>
+    <button class="ice" id="wk-gen">Gerar próxima semana</button>
+   </div>
+   <div class="status" id="wk-status" role="status"></div>
+   <div class="algo" id="wk-algo" hidden></div>
+  </div>
+ </div>
+ <div id="wk-list"></div>
+</section>
+
 <section class="view" id="v-post">
  <div class="win">
   <div class="bar"><svg class="px" data-icon="doc" width="22" height="22" aria-hidden="true"></svg><h2 id="post-mode">novo_post.txt</h2><i>_</i><i class="bx">x</i></div>
   <div class="body">
    <form class="form" id="f-post">
     <div><label for="post-cli">Cliente</label><select id="post-cli"></select></div>
+    <div><label for="post-mod">Modelo do cliente</label><select id="post-mod"></select></div>
     <div><label for="post-fmt">Formato</label><select id="post-fmt"><option>Reels</option><option>Carrossel</option><option>Stories</option><option>TikTok</option><option>Estático</option><option>Anúncio</option></select></div>
     <div><label for="post-data">Data de publicação</label><input type="date" id="post-data"></div>
     <div><label for="post-st">Status</label><select id="post-st"><option>Ideia</option><option>Roteiro</option><option>Gravar</option><option>Editar</option><option>Aprovação</option><option>Agendado</option><option>Publicado</option></select></div>
@@ -321,22 +417,29 @@ const ICONS={
  home:["......KK......",".....KDDK.....","....KDDDDK....","...KDDDDDDK...","..KDDDDDDDDK..",".KDDDDDDDDDDK.","KKKKKKKKKKKKKK",".KWWWWWWWWWWK.",".KWCCWWWKKKWK.",".KWCCWWWKBKWK.",".KWWWWWWKBKWK.",".KWWWWWWKBKWK.",".KGGGGGGKBKGK.",".KKKKKKKKKKKK."],
  star:["......KK......","......KK......",".....KCCK.....",".....KCCK.....","....KCWWCK....","KKKKKCWWCKKKKK","KCCCCWWWWCCCCK",".KKCCWWWWCCKK.","...KCWWWWCK...","...KCCWWCCK...","..KCCKKKKCCK..","..KCK....KCK..",".KCK......KCK.",".KK........KK."],
  doc:["KKKKKKKKK.....","KWWWWWWWKK....","KWWWWWWWKWK...","KWKKKKWWKKKK..","KWWWWWWWWWWK..","KWKKKKKKKKWK..","KWWWWWWWWWWK..","KWKKKKKKWWWK..","KWWWWWWBBWWK..","KWWWWWBBBBWK..","KWWWWWWBBWWK..","KGGGGGGGGGGK..","KKKKKKKKKKKK..",".............."],
+ clock:["..KK....KK....",".KYYK..KYYK...","KYYKKKKKKYYK..","..KYYYYYYK....",".KYWWWWWWYK...","KYWWWKWWWWYK..","KYWWWKWWWWYK..","KYWWWKKKWWYK..","KYWWWWWWWWYK..","KYWWWWWWWWYK..",".KYWWWWWWYK...","..KYYYYYYK....",".KK......KK...",".............."],
+ cal:["..KK....KK....",".KDDKKKKDDKKK.","KBBBBBBBBBBBBK","KBBBBBBBBBBBBK","KKKKKKKKKKKKKK","KWWWWWWWWWWWWK","KWKKWKKWKKWWWK","KWKKWKKWKKWWWK","KWWWWWWWWWWWWK","KWKKWKKWCCWWWK","KWKKWKKWCCWWWK","KWWWWWWWWWWWWK","KKKKKKKKKKKKKK",".............."],
  folder:[".KKKKK........","KYYYYYK.......","KYYYYYYKKKKKK.","KYYYYYYYYYYYYK","KKKKKKKKKKKKKK","KYYYYYYYYYYYYK","KYWWWWWWWWWWYK","KYYYYYYYYYYYYK","KYYYYYYYYYYYYK","KYYYYYYYYYYYYK","KYYYYYYYYYYYYK","KDDDDDDDDDDDDK","KKKKKKKKKKKKKK",".............."]
 };
 const iconSVG=n=>{const m=ICONS[n];let r='';m.forEach((row,y)=>[...row].forEach((c,x)=>{if(PAL[c])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${PAL[c]}"/>`}));return r};
 document.querySelectorAll('svg[data-icon]').forEach(s=>{s.setAttribute('viewBox','0 0 14 14');s.innerHTML=iconSVG(s.dataset.icon)});
 
-const COLS=['tarefas','posts','ideias','clientes','perfil'];
-const S={tarefas:[],posts:[],ideias:[],clientes:[],perfil:[]};
-let db=null,uid=null,editCli=null,editPost=null;
-const PERFIL_BASE={id:'meu',nome:'O Manu',ig:'',obj:'Autoridade',
- bio:'Perfil do Emanuel Pessoa: social media, gestor de tráfego e videomaker mobile em Teresina (PI). Bastidores, dicas de marketing e edição no celular pra pequenos negócios.',
- pilares:'Marketing pra negócio local, Edição mobile, Tráfego pago sem complicação, Bastidores da rotina, IA no marketing',
- notas:'Estética retrô anos 2000, preto e azul, personagem pixel. Público: pequenos negócios locais e profissionais de beleza, cabelo, saúde e fitness.'};
+const COLS=['tarefas','posts','ideias','clientes','perfil','modelos','pautas','eventos'];
+const S={tarefas:[],posts:[],ideias:[],clientes:[],perfil:[],modelos:[],pautas:[],eventos:[]};
+// base: clientes, modelos e carrosséis que o Claude deixou prontos (só leitura; edição vira cópia sua com o mesmo id)
+const BASE={clientes:'clientes_base',modelos:'modelos',pautas:'pautas',eventos:'eventos_base'};
+const B={clientes:[],modelos:[],pautas:[],eventos:[]};
+const M=k=>{const m=new Map();(B[k]||[]).forEach(x=>m.set(x.id,x));S[k].forEach(x=>m.set(x.id,{...(m.get(x.id)||{}),...x}));return [...m.values()].filter(x=>!x._del)};
+let db=null,uid=null,editCli=null,editPost=null,semana=null;
+const PERFIL_BASE={id:'meu',nome:'O Manu',ig:'@souomanu',obj:'Seguidores',
+ bio:'Perfil pessoal do Emanuel no Instagram e no TikTok: autocuidado, achadinhos e nostalgia anos 2000, com papo de amigo contando a própria experiência. Afiliado Amazon.',
+ pilares:'Autocuidado, Achadinhos, Nostalgia anos 2000, No meu carrinho, Dica rápida',
+ notas:'Tom de bate-papo com amigo. Quadros: Um produto uma dica rápida, No meu carrinho, músicas em inglês sem saber a tradução, nostalgia anos 2000, produtos que quis comprar e não comprou. Sempre trazer 3 ideias virais com o porquê, 1 trend adaptada, 1 série ou colab, o que não fazer agora e uma oportunidade de monetização (Amazon, publis, UGC). Visual retrô azul com personagem pixel.'};
 const perfil=()=>({...PERFIL_BASE,...(S.perfil.find(p=>p.id==='manu')||{}),id:'meu',nome:'O Manu'});
 
 const LS='central-emanuel-v1';
 try{const o=JSON.parse(localStorage.getItem(LS)||'{}');COLS.forEach(k=>{if(Array.isArray(o[k]))S[k]=o[k]})}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(LS+'-base')||'{}');Object.keys(B).forEach(k=>{if(Array.isArray(o[k]))B[k]=o[k]})}catch(e){}
 const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 
 function put(col,item){
@@ -346,27 +449,101 @@ function put(col,item){
  if(db&&uid)db.doc('data/users/'+uid+'/lists/'+col+'/'+item.id).set(item).catch(()=>toast('Não salvou na nuvem, ficou neste navegador'));
 }
 function del(col,id){
+ if(B[col]&&B[col].some(x=>x.id===id)){put(col,{id,_del:true});return}
  S[col]=S[col].filter(x=>x.id!==id);saveLocal();render();
  if(db&&uid)db.doc('data/users/'+uid+'/lists/'+col+'/'+id).delete().catch(()=>{});
 }
 let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');e.style.pointerEvents='none';clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
 
-const clientes=()=>[{...perfil(),nicho:perfil().bio},...S.clientes];
+const clientes=()=>[{...perfil(),nicho:perfil().bio},...M('clientes')];
 const cliNome=id=>(clientes().find(c=>c.id===id)||{nome:'Sem cliente'}).nome;
 
 function fillSelects(){
  const opts=clientes().map(c=>`<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join('');
- for(const id of['tar-cli','p-cli','post-cli']){const s=$(id),v=s.value;s.innerHTML=opts;if([...s.options].some(o=>o.value===v))s.value=v}
+ for(const id of['tar-cli','p-cli','post-cli','ev-cli']){const s=$(id),v=s.value;s.innerHTML=opts;if([...s.options].some(o=>o.value===v))s.value=v}
+ for(const id of['wk-cli','cal-cli']){const s=$(id),v=s.value||'todos';s.innerHTML='<option value="todos">Todos os clientes</option>'+opts;if([...s.options].some(o=>o.value===v))s.value=v}
 }
 
 const filaLi=(p,hoje,showCli)=>`<li><div class="grow"><div><span class="chip ${esc(p.fmt)}">${esc(p.fmt)}</span> ${esc(p.tema||'Sem tema')}</div><div class="meta">${showCli?esc(cliNome(p.cli))+' · ':''}${esc(fmtData(p.data))}${p.data&&p.data<hoje&&p.st!=='Publicado'?' · atrasado':''} · ${esc(p.st)}</div></div><button class="sm alt" data-edit-post="${esc(p.id)}">Abrir</button>${p.st!=='Publicado'?`<button class="sm ice" data-pub="${esc(p.id)}" aria-label="Marcar como publicado">Feito</button>`:''}</li>`;
+
+// ---- modelos ----
+const mods=cli=>M('modelos').filter(m=>m.cli===cli);
+const modsLi=cli=>mods(cli).map(m=>`<li><span><b>${esc(m.nome)}</b> <span class="chip">${esc(m.fmt)}</span></span><button class="sm alt" data-usar-mod="${esc(m.id)}">Usar</button></li>`).join('');
+const modsTxt=cli=>{const l=mods(cli).filter(m=>m.fmt!=='Cronograma');return l.length?' Modelos de post que este perfil já usa: '+l.map(m=>`${m.nome} (${m.fmt}): ${m.estrutura}`).join(' | ')+'.':''};
+function fillMods(){const s=$('post-mod'),v=s.value;s.innerHTML='<option value="">Nenhum</option>'+mods($('post-cli').value).map(m=>`<option value="${esc(m.id)}">${esc(m.nome)}</option>`).join('');if([...s.options].some(o=>o.value===v))s.value=v}
+function usarModelo(id){const m=M('modelos').find(x=>x.id===id);if(!m)return;
+ openPost({cli:m.cli,fmt:['Reels','Carrossel','Stories','TikTok','Estático','Anúncio'].includes(m.fmt)?m.fmt:'Carrossel',tema:'',rot:'Modelo: '+m.nome+'\n'+m.estrutura+'\n\n',st:'Ideia'});$('post-mod').value=m.id}
+
+// ---- semanas ----
+const seg=d=>{const x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pISO=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
+const addD=(s,n)=>{const d=pISO(s);d.setDate(d.getDate()+n);return iso(d)};
+const wkLabel=s=>{const a=pISO(s),b=pISO(addD(s,6));const f=d=>d.toLocaleDateString('pt-BR',{day:'numeric',month:'short'}).replace('.','');return a.getMonth()===b.getMonth()?`${a.getDate()} a ${f(b)}`:`${f(a)} a ${f(b)}`};
+const DIA={carol:1,isel:2,solugest:3,meu:4};
+const cliCores=id=>{const c=M('clientes').find(x=>x.id===id);return c&&c.cores||(id==='meu'?{bg:'#0044b4',ink:'#ffffff',acc:'#7fd8ff'}:{bg:'#ffffff',ink:'#14151c',acc:'#1f5fff'})};
+const linkL=f=>{const u=safeUrl(f&&f.url);return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(f.titulo||u)}</a>`:''};
+const pautaTxt=p=>(p.slides||[]).map((s,i)=>`Slide ${i+1}: ${s.t}\n${s.x}`).join('\n\n')+(p.legenda?'\n\nLegenda:\n'+p.legenda:'');
+function renderSemanas(){
+ const all=M('pautas');
+ const hojeSeg=iso(seg(new Date()));
+ const ws=[...new Set(all.map(p=>p.semana).filter(Boolean))].sort();
+ if(!semana||!ws.includes(semana))semana=ws.find(w=>w>=hojeSeg)||ws[ws.length-1]||hojeSeg;
+ $('wk').innerHTML=ws.length?ws.map(w=>`<button class="sm alt" data-wk="${esc(w)}" aria-pressed="${w===semana}">${esc(wkLabel(w))}${w===hojeSeg?' · esta':''}</button>`).join(''):'';
+ const fc=$('wk-cli').value;
+ const lista=all.filter(p=>p.semana===semana&&(fc==='todos'||p.cli===fc)).sort((a,b)=>(DIA[a.cli]||9)-(DIA[b.cli]||9));
+ const al=(lista.find(p=>p.algoritmo)||{}).algoritmo;
+ $('wk-algo').hidden=!al;
+ $('wk-algo').innerHTML=al?`<b>Atualização da semana</b>${esc(al.texto)} ${(al.fontes||[]).map(linkL).join(' ')}`:'';
+ $('wk-list').innerHTML=lista.length?lista.map(p=>{const c=cliCores(p.cli),n=(p.slides||[]).length,solu=p.cli==='solugest',mod=M('modelos').find(m=>m.id===p.modelo);
+  return `<article class="win pauta"><div class="bar"><svg class="px" viewBox="0 0 14 14" width="22" height="22" aria-hidden="true">${iconSVG('folder')}</svg><h2>${esc(cliNome(p.cli))} · ${esc(fmtData(addD(p.semana,(DIA[p.cli]||1)-1)))}</h2>${p.feito?'<span class="chip done-tag">feito</span>':''}<i class="bx">x</i></div><div class="body">
+  <div class="pmeta"><span class="chip Carrossel">Carrossel</span>${mod?`<span class="chip">${esc(mod.nome)}</span>`:''}<span class="chip">${esc(p.objetivo||'')}</span>${p.ia?'<span class="chip">gerado pelo Claude</span>':''}</div>
+  <h3>${esc(p.titulo)}</h3>
+  ${p.radar?`<p class="radarn"><b>No nicho:</b> ${esc(p.radar.texto)}<br>${(p.radar.fontes||[]).map(linkL).join('')}</p>`:''}
+  <div class="slides" tabindex="0" aria-label="Slides">${(p.slides||[]).map((s,i)=>`<div class="sl${c.serif?' serif':''}" style="background:${esc(c.bg)};color:${esc(c.ink)}"><span class="dot" style="background:${esc(c.acc)}"></span><h4>${esc(s.t)}</h4><p>${esc(s.x)}</p><div class="ft"><span>${solu?'Solugest':''}</span><span>${i+1}/${n}</span></div></div>`).join('')}</div>
+  <details><summary>Legenda e texto completo</summary><pre>${esc(pautaTxt(p))}</pre></details>
+  <div class="row"><button class="sm" data-pt-fila="${esc(p.id)}">Mandar pra fila</button><button class="sm alt" data-pt-copy="${esc(p.id)}">Copiar texto</button><button class="sm alt" data-pt-feito="${esc(p.id)}">${p.feito?'Desmarcar feito':'Marcar feito'}</button></div>
+ </div></article>`}).join(''):`<div class="empty">Nenhum carrossel pra essa semana${fc!=='todos'?' desse cliente':''}. Use "Gerar próxima semana".</div>`;
+}
+
+// ---- agenda ----
+const pDia=p=>addD(p.semana,(DIA[p.cli]||1)-1);
+let mes=(()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),1,12)})(),diaSel=hojeISO();
+function itensDia(){
+ const fc=$('cal-cli').value||'todos',ok=c=>fc==='todos'||c===fc,m=new Map(),add=(d,it)=>{if(!d)return;(m.get(d)||m.set(d,[]).get(d)).push(it)};
+ S.posts.filter(p=>ok(p.cli)).forEach(p=>add(p.data,{k:'post',t:`${cliNome(p.cli)}: ${p.fmt} · ${p.tema||'sem tema'}`,s:p.st,id:p.id,feito:p.st==='Publicado'}));
+ M('pautas').filter(p=>ok(p.cli)&&!p.post).forEach(p=>add(pDia(p),{k:'car',t:`${cliNome(p.cli)}: ${p.titulo}`,id:p.id,feito:p.feito}));
+ S.tarefas.filter(t=>t.data&&ok(t.cli)).forEach(t=>add(t.data,{k:'tar',t:`${cliNome(t.cli)}: ${t.txt}`,id:t.id,feito:t.feito}));
+ M('eventos').filter(e=>ok(e.cli||'todos')||!e.cli).forEach(e=>add(e.data,{k:'ev',t:(e.cli?cliNome(e.cli)+': ':'')+e.txt,id:e.id,feito:e.feito,nota:e.nota}));
+ return m;
+}
+function renderAgenda(){
+ const m=itensDia(),hoje=hojeISO(),y=mes.getFullYear(),mo=mes.getMonth();
+ const nome=mes.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});$('cal-mes').textContent=nome.charAt(0).toUpperCase()+nome.slice(1);
+ const ini=new Date(y,mo,1,12);ini.setDate(1-((ini.getDay()+6)%7));
+ let h=['seg','ter','qua','qui','sex','sáb','dom'].map(d=>`<div class="dw">${d}</div>`).join('');
+ for(let i=0;i<42;i++){const d=new Date(ini);d.setDate(ini.getDate()+i);if(i===35&&d.getMonth()!==mo)break;const k=iso(d),its=m.get(k)||[];
+  h+=`<button class="d${d.getMonth()!==mo?' out':''}${k===hoje?' today':''}${k===diaSel?' sel':''}" data-dia="${k}" aria-label="${esc(d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'}))}: ${its.length} itens"><span class="n">${d.getDate()}</span>${its.slice(0,3).map(it=>`<span class="ci ${it.k}"${it.feito?' style="opacity:.5;text-decoration:line-through"':''}>${esc(it.t)}</span>`).join('')}${its.length>3?`<span class="more">+${its.length-3}</span>`:''}<span class="dots">${its.map(it=>`<i class="ci ${it.k}"></i>`).join('')}</span></button>`}
+ $('cal').innerHTML=h;
+ const its=m.get(diaSel)||[],lbl=pISO(diaSel).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+ $('dia-t').textContent=lbl;
+ const NOME={post:'Post',car:'Carrossel pronto',tar:'Pendência',ev:'Data importante'};
+ $('l-dia').innerHTML=its.length?its.map(it=>`<li><i class="lg ${it.k}" style="margin-top:6px"></i><div class="grow"><div${it.feito?' style="text-decoration:line-through;color:var(--soft)"':''}>${esc(it.t)}</div><div class="meta">${NOME[it.k]}${it.s?' · '+esc(it.s):''}${it.nota?' · '+esc(it.nota):''}</div></div>${it.k==='post'?`<button class="sm alt" data-edit-post="${esc(it.id)}">Abrir</button>`:it.k==='car'?`<button class="sm alt" data-wk="${esc(M('pautas').find(p=>p.id===it.id).semana)}" data-v="semanas">Ver</button>`:it.k==='ev'?`<button class="sm alt" data-ev-feito="${esc(it.id)}">${it.feito?'Reabrir':'Feito'}</button><button class="x" data-ev-del="${esc(it.id)}" aria-label="Apagar">x</button>`:''}</li>`).join(''):'<li class="empty">Nada marcado neste dia. Adicione uma data importante abaixo.</li>';
+}
+$('cal-prev').onclick=()=>{mes=new Date(mes.getFullYear(),mes.getMonth()-1,1,12);renderAgenda()};
+$('cal-next').onclick=()=>{mes=new Date(mes.getFullYear(),mes.getMonth()+1,1,12);renderAgenda()};
+$('cal-hoje').onclick=()=>{const d=new Date();mes=new Date(d.getFullYear(),d.getMonth(),1,12);diaSel=hojeISO();renderAgenda()};
+$('cal-cli').onchange=renderAgenda;$('wk-cli').onchange=renderSemanas;
+$('post-cli').addEventListener('change',fillMods);
+$('post-mod').addEventListener('change',()=>{const m=M('modelos').find(x=>x.id===$('post-mod').value);if(m&&!$('post-rot').value.trim())$('post-rot').value='Modelo: '+m.nome+'\n'+m.estrutura+'\n\n'});
+$('f-ev').addEventListener('submit',e=>{e.preventDefault();const t=$('ev-txt').value.trim();if(!t)return;put('eventos',{id:uidGen(),txt:t,cli:$('ev-cli').value,data:diaSel,feito:false,t:Date.now()});$('ev-txt').value=''});
 
 function render(){
  fillSelects();
  const hoje=hojeISO();
  const abertas=S.tarefas.filter(t=>!t.feito);
  const fila=S.posts.filter(p=>p.st!=='Publicado').sort((a,b)=>(a.data||'9').localeCompare(b.data||'9'));
- $('n-tar').textContent=abertas.length;$('n-fila').textContent=fila.length;$('n-cli').textContent=S.clientes.length;
+ $('n-tar').textContent=abertas.length;$('n-fila').textContent=fila.length;$('n-cli').textContent=M('clientes').length;
  const deHoje=fila.filter(p=>p.data===hoje).length,atras=fila.filter(p=>p.data&&p.data<hoje).length;
  const partes=[abertas.length?`${abertas.length} ${abertas.length>1?'pendências esperando':'pendência esperando'} por você`:'nenhuma pendência aberta',deHoje?`${deHoje} ${deHoje>1?'posts marcados':'post marcado'} pra hoje`:'nenhum post marcado pra hoje'];
  if(atras)partes.push(`${atras} atrasado${atras>1?'s':''}`);
@@ -375,7 +552,7 @@ function render(){
  $('tar-sub').textContent=S.tarefas.length?`${S.tarefas.length-abertas.length}/${S.tarefas.length}`:'';
 
  const tar=[...abertas,...S.tarefas.filter(t=>t.feito)];
- $('l-tar').innerHTML=tar.length?tar.map(t=>`<li class="${t.feito?'done':''}"><input type="checkbox" class="tick" data-t="${esc(t.id)}" ${t.feito?'checked':''} aria-label="Concluir: ${esc(t.txt)}"><div class="grow"><div>${esc(t.txt)}</div><div class="meta">${esc(cliNome(t.cli))}</div></div><button class="x" data-del="tarefas" data-id="${esc(t.id)}" aria-label="Apagar">x</button></li>`).join(''):'<li class="empty">Sem pendências. Anote acima o que precisa sair hoje.</li>';
+ $('l-tar').innerHTML=tar.length?tar.map(t=>`<li class="${t.feito?'done':''}"><input type="checkbox" class="tick" data-t="${esc(t.id)}" ${t.feito?'checked':''} aria-label="Concluir: ${esc(t.txt)}"><div class="grow"><div>${esc(t.txt)}</div><div class="meta">${esc(cliNome(t.cli))}${t.data?' · prazo '+esc(fmtData(t.data))+(t.data<hoje&&!t.feito?' · atrasada':''):''}</div></div><button class="x" data-del="tarefas" data-id="${esc(t.id)}" aria-label="Apagar">x</button></li>`).join(''):'<li class="empty">Sem pendências. Anote acima o que precisa sair hoje.</li>';
 
  $('l-fila').innerHTML=fila.length?fila.map(p=>filaLi(p,hoje,true)).join(''):'<li class="empty">Fila vazia. Gere uma pauta ou crie um post.</li>';
 
@@ -392,13 +569,17 @@ function render(){
  $('m-ide').textContent=S.ideias.filter(i=>!i.cli||i.cli==='meu').length;$('m-tar').textContent=abertas.filter(t=>t.cli==='meu').length;
  $('l-meus').innerHTML=meus.length?meus.map(p=>filaLi(p,hoje,false)).join(''):'<li class="empty">Nenhum post do Manu ainda. Gere a pauta do Manu pra começar.</li>';
 
- $('l-cli').innerHTML=S.clientes.length?S.clientes.map(c=>{const n=S.posts.filter(p=>p.cli===c.id&&p.st!=='Publicado').length,pub=S.posts.filter(p=>p.cli===c.id&&p.st==='Publicado').length,t=S.tarefas.filter(x=>x.cli===c.id&&!x.feito).length;return `<article class="win client"><div class="bar"><svg class="px" viewBox="0 0 14 14" width="22" height="22" aria-hidden="true">${iconSVG('folder')}</svg><h2>${esc(c.nome)}</h2><i class="bx">x</i></div><div class="body"><h3>${esc(c.nome)}</h3><div class="n">${esc(c.nicho)}${c.ig?' · '+esc(c.ig):''}</div><div class="nums"><div><b>${n}</b>na fila</div><div><b>${pub}</b>publicados</div><div><b>${t}</b>pendências</div></div><span class="chip">${esc(c.obj)}</span><div class="row" style="margin-top:12px"><button class="sm" data-pauta="${esc(c.id)}">Pauta</button><button class="sm alt" data-edit-cli="${esc(c.id)}">Editar</button><button class="sm alt" data-del="clientes" data-id="${esc(c.id)}">Apagar</button></div></div></article>`}).join(''):'<div class="empty">Cadastre seus clientes aqui. O nicho e as notas de cada um entram no pedido de pauta ao Claude.</div>';
+ const cl=M('clientes');
+ $('l-cli').innerHTML=cl.length?cl.map(c=>{const n=S.posts.filter(p=>p.cli===c.id&&p.st!=='Publicado').length,pub=S.posts.filter(p=>p.cli===c.id&&p.st==='Publicado').length,t=S.tarefas.filter(x=>x.cli===c.id&&!x.feito).length,cs=M('pautas').filter(p=>p.cli===c.id&&!p.feito).length;return `<article class="win client"><div class="bar"><svg class="px" viewBox="0 0 14 14" width="22" height="22" aria-hidden="true">${iconSVG('folder')}</svg><h2>${esc(c.nome)}</h2><i class="bx">x</i></div><div class="body"><h3>${esc(c.nome)}</h3><div class="n">${esc(c.nicho)}${c.ig?' · '+esc(c.ig):''}</div><div class="nums"><div><b>${n}</b>na fila</div><div><b>${cs}</b>carrosséis prontos</div><div><b>${pub}</b>publicados</div><div><b>${t}</b>pendências</div></div><span class="chip">${esc(c.obj)}</span><ul class="mods">${modsLi(c.id)}</ul><div class="row" style="margin-top:12px"><button class="sm" data-semana-cli="${esc(c.id)}">Semanas</button><button class="sm" data-pauta="${esc(c.id)}">Pauta</button><button class="sm alt" data-edit-cli="${esc(c.id)}">Editar</button><button class="sm alt" data-del="clientes" data-id="${esc(c.id)}">Apagar</button></div></div></article>`}).join(''):'<div class="empty">Cadastre seus clientes aqui. O nicho e as notas de cada um entram no pedido de pauta ao Claude.</div>';
+ $('m-mods').innerHTML=modsLi('meu')||'<li>Nenhum quadro salvo.</li>';
+ fillMods();renderSemanas();renderAgenda();
 }
 
-const VIEWS=['hoje','manu','pauta','post','clientes'];
+const VIEWS=['hoje','manu','agenda','semanas','pauta','post','clientes'];
 function go(v){
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ if(v==='semanas')renderSemanas();if(v==='agenda')renderAgenda();
  if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
  scrollTo(0,0);
 }
@@ -413,15 +594,25 @@ function tick(){
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,input,[data-v]');if(!b)return;
- if(b.dataset.v){go(b.dataset.v);return}
+ if(b.dataset.v){if(b.dataset.wk)semana=b.dataset.wk;go(b.dataset.v);return}
  if(b.dataset.go){$(b.dataset.go).scrollIntoView({behavior:'smooth',block:'start'});return}
  if(b.dataset.t){const t=S.tarefas.find(x=>x.id===b.dataset.t);if(t)put('tarefas',{...t,feito:b.checked});return}
- if(b.dataset.del){const it=S[b.dataset.del].find(x=>x.id===b.dataset.id);del(b.dataset.del,b.dataset.id);showUndo(b.dataset.del,it);return}
+ if(b.dataset.del){const it=(BASE[b.dataset.del]?M(b.dataset.del):S[b.dataset.del]).find(x=>x.id===b.dataset.id);del(b.dataset.del,b.dataset.id);showUndo(b.dataset.del,it);return}
  if(b.dataset.pub){const p=S.posts.find(x=>x.id===b.dataset.pub);if(p){put('posts',{...p,st:'Publicado'});toast('Marcado como publicado')}return}
  if(b.dataset.editPost){const p=S.posts.find(x=>x.id===b.dataset.editPost);if(p)openPost(p);return}
  if(b.dataset.idePost){const i=S.ideias.find(x=>x.id===b.dataset.idePost);if(i)openPost({cli:i.cli||'meu',fmt:i.fmt||'Reels',tema:i.txt,rot:i.rot||'',st:'Ideia'});return}
- if(b.dataset.editCli){const c=S.clientes.find(x=>x.id===b.dataset.editCli);if(c){editCli=c.id;$('cli-nome').value=c.nome;$('cli-nicho').value=c.nicho;$('cli-ig').value=c.ig||'';$('cli-obj').value=c.obj;$('cli-notas').value=c.notas||'';$('cli-cancel').hidden=false;$('cli-save').textContent='Salvar alterações';$('cli-title').textContent='editar_cliente';scrollTo(0,0)}return}
+ if(b.dataset.editCli){const c=M('clientes').find(x=>x.id===b.dataset.editCli);if(c){editCli=c.id;$('cli-nome').value=c.nome;$('cli-nicho').value=c.nicho;$('cli-ig').value=c.ig||'';$('cli-obj').value=c.obj;$('cli-notas').value=c.notas||'';$('cli-cancel').hidden=false;$('cli-save').textContent='Salvar alterações';$('cli-title').textContent='editar_cliente';scrollTo(0,0)}return}
  if(b.dataset.pauta){go('pauta');$('p-cli').value=b.dataset.pauta;return}
+ if(b.dataset.usarMod){usarModelo(b.dataset.usarMod);return}
+ if(b.dataset.semanaCli){$('wk-cli').value=b.dataset.semanaCli;go('semanas');renderSemanas();return}
+ if(b.dataset.wk){semana=b.dataset.wk;renderSemanas();return}
+ if(b.dataset.ptFila||b.dataset.ptCopy||b.dataset.ptFeito){const id=b.dataset.ptFila||b.dataset.ptCopy||b.dataset.ptFeito,p=M('pautas').find(x=>x.id===id);if(!p)return;
+  if(b.dataset.ptCopy){navigator.clipboard.writeText(p.titulo+'\n\n'+pautaTxt(p)).then(()=>toast('Texto copiado'),()=>toast('Abra "Legenda e texto completo" e copie por lá'));return}
+  if(b.dataset.ptFeito){put('pautas',{...p,feito:!p.feito});return}
+  const pid='p-'+p.id;put('posts',{id:pid,cli:p.cli,fmt:'Carrossel',data:pDia(p),st:'Roteiro',tema:p.titulo,rot:pautaTxt(p),t:Date.now()});put('pautas',{...p,post:pid});toast('Carrossel na fila pra '+fmtData(pDia(p)));return}
+ if(b.dataset.dia){diaSel=b.dataset.dia;renderAgenda();if(innerWidth<860)$('w-dia').scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(b.dataset.evDel){del('eventos',b.dataset.evDel);return}
+ if(b.dataset.evFeito){const e=M('eventos').find(x=>x.id===b.dataset.evFeito);if(e)put('eventos',{...e,feito:!e.feito});return}
 });
 document.querySelector('.hero .stage').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go('manu')}});
 
@@ -432,7 +623,7 @@ function showUndo(col,it){
  clearTimeout(tt);clearTimeout(undoT);undoT=setTimeout(()=>{e.classList.remove('on');e.style.pointerEvents='none'},5000);
 }
 
-$('f-tar').addEventListener('submit',e=>{e.preventDefault();const t=$('tar-txt').value.trim();if(!t)return;put('tarefas',{id:uidGen(),txt:t,cli:$('tar-cli').value,feito:false,t:Date.now()});$('tar-txt').value=''});
+$('f-tar').addEventListener('submit',e=>{e.preventDefault();const t=$('tar-txt').value.trim();if(!t)return;put('tarefas',{id:uidGen(),txt:t,cli:$('tar-cli').value,data:$('tar-data').value,feito:false,t:Date.now()});$('tar-txt').value=''});
 $('f-ideia').addEventListener('submit',e=>{e.preventDefault();const t=$('ideia-txt').value.trim();if(!t)return;put('ideias',{id:uidGen(),txt:t,t:Date.now()});$('ideia-txt').value=''});
 
 $('f-cli').addEventListener('submit',e=>{e.preventDefault();const nome=$('cli-nome').value.trim();if(!nome){$('cli-nome').focus();return}
@@ -467,7 +658,7 @@ let sample=null;
 const REGRAS='Regras de escrita: português do Brasil, fale com a pessoa no singular ("você"), nunca "gente" ou "vocês". Não use travessões. No máximo 2 ou 3 emojis e só se fizerem sentido. Linguagem simples e direta. Nada genérico.';
 function cliInfo(id){
  if(id==='meu'){const p=perfil();return `Perfil próprio do criador: O Manu${p.ig?' ('+p.ig+')':''}. Sobre: ${p.bio}. Pilares de conteúdo: ${p.pilares||'não informado'}. Objetivo principal: ${p.obj}. Notas: ${p.notas||'nenhuma'}.`}
- const c=S.clientes.find(x=>x.id===id)||{};return `Cliente: ${c.nome||'não informado'}. Nicho: ${c.nicho||'não informado'}. Objetivo principal: ${c.obj||'não informado'}. Notas: ${c.notas||'nenhuma'}.`}
+ const c=M('clientes').find(x=>x.id===id)||{};return `Cliente: ${c.nome||'não informado'}. Nicho: ${c.nicho||'não informado'}. Objetivo principal: ${c.obj||'não informado'}. Notas: ${c.notas||'nenhuma'}.${modsTxt(id)}`}
 
 $('p-go').onclick=async()=>{
  if(!sample){$('p-status').textContent='> o pedido ao Claude só funciona com a página aberta no claude.ai';return}
@@ -527,6 +718,32 @@ Estrutura: primeira linha forte que prende, texto curto com palavras-chave que a
  finally{btn.disabled=false}
 };
 
+$('wk-gen').onclick=async()=>{
+ const cli=$('wk-cli').value;
+ if(cli==='todos'){$('wk-status').textContent='> escolha um cliente primeiro';$('wk-cli').focus();return}
+ if(!sample){$('wk-status').textContent='> o pedido ao Claude só funciona com a página aberta no claude.ai';return}
+ const doCli=M('pautas').filter(p=>p.cli===cli),ult=doCli.map(p=>p.semana).sort().pop(),prox=ult?addD(ult,7):iso(seg(new Date()));
+ const btn=$('wk-gen');btn.disabled=true;$('wk-status').textContent='> pesquisando o nicho e montando o carrossel da semana de '+wkLabel(prox)+'...';
+ const prompt=`Você monta carrosséis de Instagram para um social media brasileiro. Semana de ${wkLabel(prox)}.
+${cliInfo(cli)}
+Temas já usados com este perfil (não repita o conteúdo, pode repetir a estrutura): ${doCli.map(p=>p.titulo).join('; ')||'nenhum'}.
+Pesquise na web novidades recentes do nicho deste perfil (notícias, tendências, mudanças, sazonalidade da semana) e monte 1 carrossel pronto seguindo o modelo de carrossel do perfil.
+${REGRAS} Frases curtas, jeito de falar, nada de "Você sabia", "Descubra", "Imagine".
+Responda só com JSON: {"titulo":"...","objetivo":"alcance|engajamento|salvamentos|seguidores|leads|vendas","slides":[{"t":"título do slide","x":"texto curto do slide"}],"legenda":"legenda pronta com CTA e 3 a 5 hashtags","radar":{"texto":"a novidade do nicho em 1 ou 2 frases","fontes":[{"titulo":"...","url":"https://..."}]}}
+De 6 a 8 slides, primeiro segura o scroll, último com CTA. Use só URLs reais que você encontrou.`;
+ try{
+  const lim=await sample.limits().catch(()=>({}));
+  const r=await sample.json(prompt,{webSearch:!!lim.webSearch,modelTier:'default'});
+  if(!r||!Array.isArray(r.slides)||!r.slides.length)throw {};
+  const md=mods(cli).find(m=>m.fmt==='Carrossel');
+  put('pautas',{id:cli+'-'+prox+'-'+uidGen().slice(-4),cli,semana:prox,modelo:md?md.id:'',ia:true,titulo:String(r.titulo||'Carrossel da semana'),objetivo:String(r.objetivo||''),
+   slides:r.slides.slice(0,20).map(x=>({t:String(x.t||''),x:String(x.x||'')})),legenda:String(r.legenda||''),
+   radar:r.radar?{texto:String(r.radar.texto||''),fontes:(r.radar.fontes||[]).filter(f=>safeUrl(f&&f.url)).map(f=>({titulo:String(f.titulo||''),url:String(f.url)}))}:null,t:Date.now()});
+  semana=prox;renderSemanas();$('wk-status').textContent='> carrossel pronto'+(lim.webSearch?', com pesquisa na web':'. sem pesquisa na web aqui, confira as informações');
+ }catch(err){$('wk-status').textContent=err&&err.code==='rate_limited'?'> limite de pedidos atingido. tente mais tarde':'> não consegui gerar agora. tente de novo'}
+ finally{btn.disabled=false}
+};
+
 addEventListener('claude:export',e=>{e.detail.setRows('#l-fila',S.posts.map(p=>({Cliente:cliNome(p.cli),Formato:p.fmt,Data:p.data,Status:p.st,Tema:p.tema,Texto:p.rot})))});
 addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.includes(v))go(v)});
 
@@ -542,6 +759,9 @@ setInterval(tick,20000);
   if(!d||!u)return;
   const id=await u.id();if(!id)return;
   db=d;uid=id;$('sync').textContent='Sincronizado na sua conta: abre igual no celular e no computador.';
+  for(const [k,col] of Object.entries(BASE)){
+   db.collection(col).onSnapshot(snap=>{if(!snap.docs.length&&snap.metadata&&snap.metadata.fromCache)return;B[k]=snap.docs.map(x=>({...x.data(),id:x.id}));try{localStorage.setItem(LS+'-base',JSON.stringify(B))}catch(e){}render()},()=>{});
+  }
   for(const k of COLS){
    db.collection('data/users/'+uid+'/lists/'+k).onSnapshot(snap=>{
     const rows=snap.docs.map(x=>({...x.data()}));
