@@ -4,240 +4,304 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Central do Emanuel</title>
-<meta name="claude:search" content="Central de trabalho pessoal para social media e gestor de tráfego: resumo do dia, pendências, fila de posts por cliente, banco de ideias e cadastro de clientes. Uma aba de pauta pede ao Claude ideias de conteúdo com tendências atuais pesquisadas na web, e a tela de novo post escreve legendas. Visual de painel com faixa azul cobalto, toques em verde limão e cartões brancos, parecido com um planner ou dashboard de criador de conteúdo.">
+<meta name="claude:search" content="Central de trabalho pessoal para social media e gestor de tráfego, com estética retrô dos anos 2000: janelas com barra de título azul, ícones em pixel art e um personagem pixel. Mostra resumo do dia, pendências, fila de posts por cliente, banco de ideias, cadastro de clientes e o perfil próprio do criador. Uma aba de pauta pede ao Claude ideias de conteúdo com tendências pesquisadas na web e a tela de novo post escreve legendas. Lembra a área de trabalho de um computador antigo ou um perfil de rede social dos anos 2000.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#f4f3ef,#0e1020);--card:light-dark(#ffffff,#181b30);--ink:light-dark(#14151c,#eef0fa);--soft:light-dark(#5d6070,#a3a8c2);
---line:light-dark(#e3e1da,#2a2e4a);--blue:#2340ff;--blue2:light-dark(#e6e9ff,#232a66);--lime:#cdf54a;--red:#ff4d3d;--chip:light-dark(#f1f0ea,#22263f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#07080d;--win:#0f1220;--win2:#151a2e;--ink:#eef2ff;--soft:#9aa6cc;--line:#2b3a78;--blue:#0044b4;--blue2:#1f5fff;--ice:#7fd8ff;--deep:#0a1a4a;
+--px:"Press Start 2P",ui-monospace,monospace;--vt:"VT323",ui-monospace,monospace;--body:Verdana,Tahoma,"DejaVu Sans",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;font-weight:600;line-height:1.1}
-.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body);overflow-x:clip;
+ background-image:radial-gradient(rgba(127,216,255,.08) 1px,transparent 1px);background-size:6px 6px}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.1}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;background:var(--chip);font-weight:600}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-button.pri{background:var(--blue);color:#fff}
-button.lime{background:var(--lime);color:#14151c}
-button.ghost{background:transparent;border:1px solid var(--line)}
-button.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
-input,select,textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:44px}
-textarea{min-height:120px;resize:vertical;line-height:1.5}
-label{display:block;font-size:14px;font-weight:600;margin:0 0 6px;color:var(--soft)}
-a{color:var(--blue)}
-:root[data-theme=dark] a{color:#9fb0ff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:#9fb0ff}}
+img.px,svg.px{image-rendering:pixelated;shape-rendering:crispEdges}
+button{cursor:pointer;min-height:44px;padding:0 16px;font:12px/1 var(--px);color:#fff;background:var(--blue2);border:2px solid;border-color:#8fb2ff #0a2a80 #0a2a80 #8fb2ff;border-radius:0}
+button:active{border-color:#0a2a80 #8fb2ff #8fb2ff #0a2a80}
+button.alt{background:var(--win2);border-color:#4a5a9a #05070f #05070f #4a5a9a}
+button.ice{background:var(--ice);color:#04112e;border-color:#d8f4ff #2a7aa6 #2a7aa6 #d8f4ff}
+button.sm{min-height:36px;padding:0 10px;font-size:10px}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px dashed var(--ice);outline-offset:3px}
+input,select,textarea{width:100%;font:16px var(--body);padding:10px;min-height:44px;background:#05060a;border:2px solid;border-color:#05070f #3a4a8a #3a4a8a #05070f;border-radius:0}
+textarea{min-height:130px;resize:vertical}
+label{display:block;font:11px/1.4 var(--px);color:var(--ice);margin:0 0 8px}
+a{color:var(--ice)}
 
-.app{display:grid;grid-template-columns:88px minmax(0,1fr);min-height:100%}
-nav{background:var(--ink);color:var(--bg);display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 8px;position:sticky;top:0;height:100vh}
-nav .logo{width:48px;height:48px;border-radius:14px;background:var(--lime);color:#14151c;display:grid;place-items:center;font:28px/1 "Instrument Serif",serif;margin-bottom:14px}
-nav button{width:72px;min-height:60px;padding:6px 2px;background:transparent;color:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;font-weight:500;opacity:.7}
-nav button svg{width:22px;height:22px}
-nav button[aria-current=page]{background:var(--blue);opacity:1;color:#fff}
-main{padding:0 0 40px}
+.app{display:grid;grid-template-columns:104px minmax(0,1fr);min-height:100%}
+nav{background:var(--blue);display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px;position:sticky;top:0;height:100vh;border-right:2px solid #000}
+nav button{all:unset;cursor:pointer;width:88px;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:13px/1.15 var(--body);color:#fff;text-align:center;text-shadow:1px 1px 0 #000;border:1px dotted transparent}
+nav button .ic{width:36px;height:36px;display:block}
+nav button img.ic{object-fit:contain}
+nav button[aria-current=page]{background:rgba(127,216,255,.25);border-color:#fff}
+nav button:focus-visible{outline:2px dashed #fff}
+main{padding:16px max(2.5vw,16px) 48px;max-width:1280px;width:100%}
 
-.top{background:var(--blue);color:#fff;padding:28px max(4vw,16px) 84px;position:relative;overflow:hidden}
-.top .date{font-size:15px;opacity:.85}
-.top h1{font-size:clamp(36px,6vw,56px);margin:6px 0 10px;line-height:1.02}
-.top h1 em{font-style:italic}
-.top p{margin:0;max-width:60ch;font-size:17px;opacity:.95}
-.top svg.deco{position:absolute;right:max(3vw,10px);top:14px;width:clamp(120px,22vw,230px);height:auto;opacity:.95}
-.wrap{max-width:1240px;margin:-60px auto 0;padding:0 max(3vw,16px);position:relative}
+.win{background:var(--win);border:2px solid var(--blue2);box-shadow:4px 4px 0 #000;margin-bottom:18px}
+.bar{background:var(--blue);display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;border-bottom:2px solid #000}
+.bar h2{font:11px/1.3 var(--px);color:#fff;flex:1;text-shadow:1px 1px 0 #000;overflow-wrap:anywhere}
+.bar img{width:22px;height:22px;object-fit:contain}
+.bar i{width:20px;height:18px;background:#d6defa;border:2px solid;border-color:#fff #333 #333 #fff;font:9px/12px var(--px);color:#000;text-align:center;font-style:normal;flex:none}
+.bar .bx{background:#e0442e;color:#fff}
+.body{padding:16px}
 .view{display:none}.view.on{display:block}
 
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
-.stat{border-radius:20px;padding:18px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-align:left;min-height:120px}
-.stat b{font:clamp(44px,7vw,64px)/1 "Instrument Serif",serif;font-weight:400}
-.stat span{color:var(--soft);font-size:15px}
-.stat.a{background:var(--lime);color:#14151c;border-color:transparent}.stat.a span{color:#3c4214}
-.stat.b{background:var(--ink);color:var(--bg);border-color:transparent}.stat.b span{color:inherit;opacity:.7}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);border:2px solid var(--blue2);box-shadow:4px 4px 0 #000;margin-bottom:18px;background:var(--win)}
+.hero .txt{padding:22px;display:flex;flex-direction:column;gap:10px}
+.hero .clock{font:22px/1 var(--vt);color:var(--ice)}
+.hero h1{font:clamp(40px,6vw,64px)/.95 var(--vt);color:#fff}
+.hero p{margin:0;max-width:56ch;font-size:16px}
+.hero .stage{background:var(--blue);position:relative;min-height:340px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-left:2px solid #000;cursor:pointer}
+.hero .stage::before{content:"";position:absolute;inset:auto 0 0 0;height:22%;background:repeating-linear-gradient(90deg,#0a3a9c 0 16px,#0b40ab 16px 32px);border-top:2px solid #000}
+.hero .stage img.me{position:relative;height:clamp(220px,24vw,270px);width:auto;margin-bottom:12px}
+.hero .stage img.rel{position:absolute;left:8%;top:30%;width:clamp(48px,7vw,74px)}
+.hero .stage img.liv{position:absolute;right:6%;top:36%;width:clamp(56px,8vw,86px)}
+.hero .bubble{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#fff;color:#000;font:10px/1.5 var(--px);padding:8px 10px;border:2px solid #000;white-space:nowrap}
 
-.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
-.card h2{font-size:24px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.card h2 small{font:500 14px Inter,sans-serif;color:var(--soft)}
+.ticker{overflow:hidden;background:#000;border:2px solid var(--blue2);margin-bottom:18px;font:22px/40px var(--vt);color:var(--ice);white-space:nowrap}
+.ticker span{display:inline-block;padding-left:100%;animation:tk 38s linear infinite}
+@keyframes tk{to{transform:translateX(-100%)}}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.stat{all:unset;cursor:pointer;background:var(--win);border:2px solid var(--blue2);box-shadow:4px 4px 0 #000;padding:12px 14px;display:flex;flex-direction:column}
+.stat b{font:clamp(48px,8vw,72px)/.9 var(--vt);color:#fff;font-weight:400}
+.stat span{font-size:14px;color:var(--soft)}
+.stat.a{background:var(--blue2)}.stat.a span{color:#dce6ff}
+.stat:focus-visible{outline:2px dashed var(--ice);outline-offset:3px}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 18px;align-items:start}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.row>input,.row>select{flex:1 1 160px}
+.row>input,.row>select{flex:1 1 170px}
 ul.list{list-style:none;margin:12px 0 0;padding:0}
-ul.list li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+ul.list li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dotted var(--line)}
 ul.list li:first-child{border-top:0}
 ul.list .grow{flex:1}
-ul.list .meta{font-size:14px;color:var(--soft)}
-.tick{appearance:none;width:26px;height:26px;min-height:26px;padding:0;border-radius:8px;border:2px solid var(--blue);flex:none;margin-top:1px;background:transparent}
-.tick:checked{background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/18px no-repeat}
+ul.list .meta{font-size:13px;color:var(--soft)}
+.tick{appearance:none;width:24px;height:24px;min-height:24px;padding:0;border:2px solid;border-color:#05070f #3a4a8a #3a4a8a #05070f;background:#05060a;flex:none;margin-top:1px}
+.tick:checked{background:#05060a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%237fd8ff' d='M6 1h1v1h-1zM5 2h1v1h-1zM4 3h1v1h-1zM1 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM3 5h1v1h-1z'/%3E%3C/svg%3E") center/16px no-repeat}
 li.done .grow>div:first-child{text-decoration:line-through;color:var(--soft)}
-.x{background:transparent;min-height:36px;width:36px;padding:0;color:var(--soft);font-size:20px;line-height:1}
-.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--chip)}
-.chip.Reels,.chip.TikTok{background:var(--blue2)}
-.chip.Carrossel{background:light-dark(#fff3c4,#4a3f12)}
-.chip.Stories{background:light-dark(#ffe0dc,#4d2420)}
-.chip.ok{background:var(--lime);color:#14151c}
-.empty{color:var(--soft);font-size:15px;padding:14px;border:1px dashed var(--line);border-radius:14px;margin-top:12px}
+.x{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;font:14px var(--px);color:var(--soft)}
+.x:focus-visible{outline:2px dashed var(--ice)}
+.chip{display:inline-block;font:10px/1.6 var(--px);padding:2px 7px;border:1px solid var(--ice);color:var(--ice);vertical-align:2px}
+.chip.Reels,.chip.TikTok{background:var(--blue2);border-color:var(--blue2);color:#fff}
+.chip.Carrossel{background:var(--ice);border-color:var(--ice);color:#04112e}
+.chip.ok{background:#fff;color:#000;border-color:#fff}
+.empty{color:var(--soft);font-size:14px;padding:14px;border:1px dashed var(--line);margin-top:12px}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0}
 
 .ptop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
-.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px}
-.idea{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.idea h3{font:26px/1.08 "Instrument Serif",serif}
-.idea .hook{background:var(--blue2);border-radius:12px;padding:10px 12px;font-size:15px}
-.idea .hook b{display:block;font-size:13px;color:var(--soft)}
-.idea p{margin:0;font-size:15px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.idea{margin:0;display:flex;flex-direction:column}
+.idea .body{display:flex;flex-direction:column;gap:10px;flex:1}
+.idea h3{font:28px/1 var(--vt);color:#fff}
+.idea .hook{background:var(--deep);border-left:4px solid var(--ice);padding:8px 10px;font-size:14px}
+.idea .hook b{display:block;font:10px/1.6 var(--px);color:var(--ice)}
+.idea p{margin:0;font-size:14px}
 .idea .acts{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
-.radar{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 10px}
-.radar a,.radar div.r{flex:0 0 min(300px,80%);scroll-snap-align:start;background:var(--ink);color:var(--bg);text-decoration:none;border-radius:16px;padding:14px;font-size:15px}
-.radar b{display:block;margin-bottom:4px}
-.status{font-size:15px;color:var(--soft);margin-top:10px;min-height:22px}
-.src{font-size:14px;color:var(--soft)}
+.status{font:20px/1.2 var(--vt);color:var(--ice);margin-top:12px;min-height:24px}
+.src{font-size:13px;color:var(--soft)}
 .src a{word-break:break-word}
+.radar{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.radar a,.radar div{display:block;background:var(--deep);border:1px solid var(--line);padding:12px;text-decoration:none;color:var(--ink);font-size:14px}
+.radar b{display:block;color:#fff;margin-bottom:4px}
 
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .form .full{grid-column:1/-1}
-.clients{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:16px}
-.client{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
-.client h3{font:28px/1.05 "Instrument Serif",serif;margin-bottom:4px}
-.client .n{color:var(--soft);font-size:15px}
-.client .nums{display:flex;gap:16px;margin:12px 0;font-size:14px;color:var(--soft)}
-.client .nums b{display:block;font-size:22px;color:var(--ink)}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
-.toast.on{opacity:1}
-.note{font-size:14px;color:var(--soft);margin-top:8px}
+.clients{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.client h3{font:30px/1 var(--vt);color:#fff;margin-bottom:4px}
+.client .n{color:var(--soft);font-size:14px}
+.nums{display:flex;gap:18px;margin:12px 0;font-size:13px;color:var(--soft);flex-wrap:wrap}
+.nums b{display:block;font:36px/1 var(--vt);color:#fff;font-weight:400}
 
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.prof{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.4fr)}
+.prof .stage{background:var(--blue);display:flex;align-items:flex-end;justify-content:center;padding:18px 10px 0;border-right:2px solid #000;position:relative}
+.prof .stage img{height:clamp(220px,28vw,300px);width:auto}
+.prof .info{padding:18px;display:flex;flex-direction:column;gap:12px}
+.prof .handle{font:clamp(34px,5vw,48px)/1 var(--vt);color:#fff}
+.prof .bio{font-size:15px;margin:0}
+.pil{display:flex;gap:6px;flex-wrap:wrap}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;color:#000;border:2px solid #000;box-shadow:4px 4px 0 var(--blue2);padding:10px 14px;font:11px/1.6 var(--px);opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;display:flex;align-items:center;gap:10px}
+.toast.on{opacity:1}
+
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}.hero .stage{border-left:0;border-top:2px solid #000;min-height:310px}.prof{grid-template-columns:minmax(0,1fr)}.prof .stage{border-right:0;border-bottom:2px solid #000}}
 @media(max-width:700px){
  .app{grid-template-columns:minmax(0,1fr)}
- nav{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;flex-direction:row;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
- nav .logo{display:none}nav button{width:auto;flex:1}
- main{padding-bottom:100px}
- .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{padding:12px;min-height:96px}.stat span{font-size:13px}
+ nav{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;flex-direction:row;justify-content:space-around;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));z-index:5;border-right:0;border-top:2px solid #8fb2ff}
+ nav button{width:auto;flex:1;min-height:58px;font-size:11px;gap:3px}nav button .ic{width:26px;height:26px}
+ main{padding-bottom:110px}
+ .stats{gap:8px}.stat{padding:10px}.stat span{font-size:12px}
  .form{grid-template-columns:minmax(0,1fr)}
- .top svg.deco{opacity:.25}
- #l-fila li,#l-ideias li{flex-wrap:wrap}#l-fila .grow,#l-ideias .grow{flex-basis:calc(100% - 50px)}
+ #l-fila li,#l-ideias li,#l-meus li{flex-wrap:wrap}#l-fila .grow,#l-ideias .grow,#l-meus .grow{flex-basis:calc(100% - 50px)}
+ .hero .bubble{font-size:9px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.ticker span{padding-left:12px;white-space:normal}}
 </style>
 </head>
 <body>
 <div class="app">
 <nav aria-label="Seções">
- <div class="logo" aria-hidden="true">E</div>
- <button data-v="hoje" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Hoje</button>
- <button data-v="pauta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.2 5.6L20 9.5l-4.5 3.8L17 19l-5-3.2L7 19l1.5-5.7L4 9.5l5.8-.9z"/></svg>Pauta</button>
- <button data-v="post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg>Novo post</button>
- <button data-v="clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg>Clientes</button>
+ <button data-v="hoje" aria-current="page"><svg class="ic px" data-icon="home" aria-hidden="true"></svg>Hoje</button>
+ <button data-v="manu"><img class="ic px" src="img/manu.png" alt="" style="object-position:top">O Manu</button>
+ <button data-v="pauta"><svg class="ic px" data-icon="star" aria-hidden="true"></svg>Pauta</button>
+ <button data-v="post"><svg class="ic px" data-icon="doc" aria-hidden="true"></svg>Novo post</button>
+ <button data-v="clientes"><svg class="ic px" data-icon="folder" aria-hidden="true"></svg>Clientes</button>
 </nav>
 
 <main>
-<header class="top">
- <svg class="deco" viewBox="0 0 240 200" aria-hidden="true">
-  <rect x="78" y="10" width="96" height="176" rx="18" fill="#14151c"/>
-  <rect x="86" y="24" width="80" height="148" rx="10" fill="#cdf54a"/>
-  <circle cx="126" cy="88" r="24" fill="#2340ff"/><path d="M119 76l18 12-18 12z" fill="#fff"/>
-  <rect x="96" y="128" width="60" height="8" rx="4" fill="#14151c"/><rect x="96" y="142" width="40" height="8" rx="4" fill="#14151c" opacity=".5"/>
-  <circle cx="156" cy="38" r="6" fill="#ff4d3d"/>
-  <path d="M30 150c20-40 40-60 48-62M200 40c16 10 26 30 24 52" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="2 8"/>
-  <path d="M28 60l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#cdf54a"/>
- </svg>
- <div class="date" id="hoje-data"></div>
- <h1 class="serif" id="saud">Olá, <em>Emanuel</em></h1>
- <p id="resumo">Carregando seu dia…</p>
-</header>
-
-<div class="wrap">
-
 <section class="view on" id="v-hoje">
+ <div class="hero">
+  <div class="txt">
+   <div class="clock" id="relogio">--:--</div>
+   <h1 id="saud">Olá, Emanuel</h1>
+   <div class="clock" id="hoje-data" style="font-size:24px;color:var(--soft)"></div>
+   <p id="resumo">Carregando seu dia…</p>
+   <div class="row" style="margin-top:6px"><button data-v="pauta">Gerar pauta</button><button class="alt" data-v="post">Novo post</button></div>
+  </div>
+  <div class="stage" data-v="manu" role="button" tabindex="0" aria-label="Abrir o perfil O Manu">
+   <div class="bubble" id="fala">bora criar?</div>
+   <img class="px rel" src="img/relogio.png" alt="">
+   <img class="px liv" src="img/livro.png" alt="">
+   <img class="px me" src="img/manu.png" alt="Personagem pixel do Manu segurando um café">
+  </div>
+ </div>
+
+ <div class="ticker" aria-label="No radar"><span id="tk">★ bem-vindo à central do Manu ★ gere a pauta de hoje e as novidades do radar passam aqui ★ não esquece de beber água ★</span></div>
+
  <div class="stats">
-  <button class="stat a" data-go="hoje-tarefas"><b id="n-tar">0</b><span>pendências abertas</span></button>
-  <button class="stat b" data-go="hoje-fila"><b id="n-fila">0</b><span>posts na fila</span></button>
+  <button class="stat a" data-go="w-tar"><b id="n-tar">0</b><span>pendências abertas</span></button>
+  <button class="stat" data-go="w-fila"><b id="n-fila">0</b><span>posts na fila</span></button>
   <button class="stat" data-v="clientes"><b id="n-cli">0</b><span>clientes ativos</span></button>
  </div>
+
  <div class="grid">
-  <div class="card" id="hoje-tarefas">
-   <h2><span class="serif">Pendências</span><small id="tar-sub"></small></h2>
-   <form class="row" id="f-tar">
-    <input id="tar-txt" placeholder="Ex.: enviar relatório de tráfego" aria-label="Nova pendência" autocomplete="off">
-    <select id="tar-cli" aria-label="Cliente da pendência"></select>
-    <button class="pri">Adicionar</button>
-   </form>
-   <ul class="list" id="l-tar"></ul>
+  <div>
+   <div class="win" id="w-tar">
+    <div class="bar"><img class="px" src="img/relogio.png" alt=""><h2>pendencias.txt</h2><span id="tar-sub" style="font:18px var(--vt);color:#dce6ff"></span><i>_</i><i class="bx">x</i></div>
+    <div class="body">
+     <form class="row" id="f-tar">
+      <input id="tar-txt" placeholder="Ex.: enviar relatório de tráfego" aria-label="Nova pendência" autocomplete="off">
+      <select id="tar-cli" aria-label="Cliente da pendência"></select>
+      <button>Adicionar</button>
+     </form>
+     <ul class="list" id="l-tar"></ul>
+    </div>
+   </div>
+   <div class="win">
+    <div class="bar"><img class="px" src="img/livro.png" alt=""><h2>minhas_ideias.doc</h2><i>_</i><i class="bx">x</i></div>
+    <div class="body">
+     <form class="row" id="f-ideia">
+      <input id="ideia-txt" placeholder="Ex.: trend do antes e depois pra cliente de cachos" aria-label="Nova ideia" autocomplete="off">
+      <button>Guardar</button>
+     </form>
+     <ul class="list" id="l-ideias"></ul>
+    </div>
+   </div>
   </div>
-  <div class="card" id="hoje-fila">
-   <h2><span class="serif">Fila de posts</span><button class="sm lime" data-v="post">Novo post</button></h2>
-   <ul class="list" id="l-fila"></ul>
-  </div>
-  <div class="card">
-   <h2><span class="serif">Minhas ideias</span><small>anote antes que fuja</small></h2>
-   <form class="row" id="f-ideia">
-    <input id="ideia-txt" placeholder="Ex.: trend do antes e depois pra cliente de cachos" aria-label="Nova ideia" autocomplete="off">
-    <button class="pri">Guardar</button>
-   </form>
-   <ul class="list" id="l-ideias"></ul>
-  </div>
-  <div class="card">
-   <h2><span class="serif">Atalhos</span></h2>
-   <div class="row">
-    <button class="lime" data-v="pauta">Gerar pauta de hoje</button>
-    <button class="ghost" data-v="clientes">Cadastrar cliente</button>
+  <div>
+   <div class="win" id="w-fila">
+    <div class="bar"><svg class="px" data-icon="doc" width="22" height="22" aria-hidden="true"></svg><h2>fila_de_posts</h2><i>_</i><i class="bx">x</i></div>
+    <div class="body"><ul class="list" id="l-fila" style="margin-top:0"></ul></div>
    </div>
    <p class="note" id="sync">Salvando neste navegador.</p>
   </div>
  </div>
 </section>
 
-<section class="view" id="v-pauta">
- <div class="card">
-  <h2><span class="serif">Pauta de hoje</span><small>agente de conteúdo com pesquisa na web</small></h2>
-  <div class="ptop">
-   <div><label for="p-cli">Pra quem é a pauta</label><select id="p-cli"></select></div>
-   <button class="pri" id="p-go">Gerar pauta</button>
+<section class="view" id="v-manu">
+ <div class="win">
+  <div class="bar"><img class="px" src="img/manu.png" alt="" style="object-position:top"><h2>perfil_o_manu.exe</h2><i>_</i><i class="bx">x</i></div>
+  <div class="prof">
+   <div class="stage"><img class="px" src="img/manu.png" alt="Personagem pixel do Manu"></div>
+   <div class="info">
+    <div class="handle" id="m-handle">O Manu</div>
+    <p class="bio" id="m-bio"></p>
+    <div class="pil" id="m-pil"></div>
+    <div class="nums">
+     <div><b id="m-fila">0</b>na fila</div><div><b id="m-pub">0</b>publicados</div><div><b id="m-ide">0</b>ideias</div><div><b id="m-tar">0</b>pendências</div>
+    </div>
+    <div class="row"><button data-pauta="meu">Pauta do Manu</button><button class="ice" id="m-novo">Novo post do Manu</button><button class="alt" id="m-edit">Editar perfil</button></div>
+   </div>
   </div>
-  <div style="margin-top:12px"><label for="p-extra">Foco de hoje (opcional)</label><input id="p-extra" placeholder="Ex.: promoção de fim de ano, captar agendamentos no WhatsApp" autocomplete="off"></div>
-  <div class="status" id="p-status" role="status"></div>
  </div>
- <h2 class="serif" style="font-size:28px;margin:22px 0 10px" id="radar-h" hidden>No radar</h2>
- <div class="radar" id="radar"></div>
+ <div class="win" id="w-medit" hidden>
+  <div class="bar"><h2>editar_perfil</h2><i class="bx">x</i></div>
+  <div class="body">
+   <form class="form" id="f-perfil">
+    <div><label for="pf-ig">Arroba</label><input id="pf-ig" placeholder="@seuperfil" autocomplete="off"></div>
+    <div><label for="pf-obj">Objetivo principal</label><select id="pf-obj"><option>Autoridade</option><option>Seguidores</option><option>Leads</option><option>Vendas</option><option>Agendamentos</option></select></div>
+    <div class="full"><label for="pf-bio">Sobre o perfil</label><textarea id="pf-bio" style="min-height:90px"></textarea></div>
+    <div class="full"><label for="pf-pil">Pilares de conteúdo, separados por vírgula</label><input id="pf-pil" autocomplete="off"></div>
+    <div class="full"><label for="pf-notas">Notas pro agente (público, tom, o que já foi postado)</label><textarea id="pf-notas" style="min-height:90px"></textarea></div>
+    <div class="full row"><button>Salvar perfil</button><button type="button" class="alt" id="pf-cancel">Cancelar</button></div>
+   </form>
+  </div>
+ </div>
+ <div class="win">
+  <div class="bar"><svg class="px" data-icon="doc" width="22" height="22" aria-hidden="true"></svg><h2>posts_do_manu</h2><i>_</i><i class="bx">x</i></div>
+  <div class="body"><ul class="list" id="l-meus" style="margin-top:0"></ul></div>
+ </div>
+</section>
+
+<section class="view" id="v-pauta">
+ <div class="win">
+  <div class="bar"><svg class="px" data-icon="star" width="22" height="22" aria-hidden="true"></svg><h2>agente_de_conteudo.exe</h2><i>_</i><i class="bx">x</i></div>
+  <div class="body">
+   <div class="ptop">
+    <div><label for="p-cli">Pra quem é a pauta</label><select id="p-cli"></select></div>
+    <button id="p-go">Gerar pauta</button>
+   </div>
+   <div style="margin-top:14px"><label for="p-extra">Foco de hoje (opcional)</label><input id="p-extra" placeholder="Ex.: promoção de fim de ano, captar agendamentos no WhatsApp" autocomplete="off"></div>
+   <div class="status" id="p-status" role="status"></div>
+  </div>
+ </div>
+ <div class="win" id="w-radar" hidden>
+  <div class="bar"><h2>no_radar</h2><i class="bx">x</i></div>
+  <div class="body"><div class="radar" id="radar"></div></div>
+ </div>
  <div class="ideas" id="ideas"></div>
- <p class="src" id="p-src"></p>
 </section>
 
 <section class="view" id="v-post">
- <div class="card">
-  <h2><span class="serif">Novo post</span><small id="post-mode">vai direto pra fila</small></h2>
-  <form class="form" id="f-post">
-   <div><label for="post-cli">Cliente</label><select id="post-cli"></select></div>
-   <div><label for="post-fmt">Formato</label><select id="post-fmt"><option>Reels</option><option>Carrossel</option><option>Stories</option><option>TikTok</option><option>Estático</option><option>Anúncio</option></select></div>
-   <div><label for="post-data">Data de publicação</label><input type="date" id="post-data"></div>
-   <div><label for="post-st">Status</label><select id="post-st"><option>Ideia</option><option>Roteiro</option><option>Gravar</option><option>Editar</option><option>Aprovação</option><option>Agendado</option><option>Publicado</option></select></div>
-   <div class="full"><label for="post-tema">Tema e gancho</label><input id="post-tema" placeholder="Ex.: 3 erros que fazem seu cacho perder definição" autocomplete="off"></div>
-   <div class="full"><label for="post-rot">Roteiro ou legenda</label><textarea id="post-rot" placeholder="Escreva aqui ou peça ao Claude"></textarea></div>
-   <div class="full row">
-    <button type="button" class="lime" id="post-ai">Escrever legenda com Claude</button>
-    <button class="pri" id="post-save">Salvar na fila</button>
-    <button type="button" class="ghost" id="post-copy">Copiar texto</button>
-    <button type="button" class="ghost" id="post-clear">Limpar</button>
-   </div>
-  </form>
-  <div class="status" id="post-status" role="status"></div>
+ <div class="win">
+  <div class="bar"><svg class="px" data-icon="doc" width="22" height="22" aria-hidden="true"></svg><h2 id="post-mode">novo_post.txt</h2><i>_</i><i class="bx">x</i></div>
+  <div class="body">
+   <form class="form" id="f-post">
+    <div><label for="post-cli">Cliente</label><select id="post-cli"></select></div>
+    <div><label for="post-fmt">Formato</label><select id="post-fmt"><option>Reels</option><option>Carrossel</option><option>Stories</option><option>TikTok</option><option>Estático</option><option>Anúncio</option></select></div>
+    <div><label for="post-data">Data de publicação</label><input type="date" id="post-data"></div>
+    <div><label for="post-st">Status</label><select id="post-st"><option>Ideia</option><option>Roteiro</option><option>Gravar</option><option>Editar</option><option>Aprovação</option><option>Agendado</option><option>Publicado</option></select></div>
+    <div class="full"><label for="post-tema">Tema e gancho</label><input id="post-tema" placeholder="Ex.: 3 erros que fazem seu cacho perder definição" autocomplete="off"></div>
+    <div class="full"><label for="post-rot">Roteiro ou legenda</label><textarea id="post-rot" placeholder="Escreva aqui ou peça ao Claude"></textarea></div>
+    <div class="full row">
+     <button type="button" class="ice" id="post-ai">Escrever legenda com Claude</button>
+     <button id="post-save">Salvar na fila</button>
+     <button type="button" class="alt" id="post-copy">Copiar texto</button>
+     <button type="button" class="alt" id="post-clear">Limpar</button>
+    </div>
+   </form>
+   <div class="status" id="post-status" role="status"></div>
+  </div>
  </div>
 </section>
 
 <section class="view" id="v-clientes">
- <div class="card">
-  <h2><span class="serif">Clientes</span><small>o nicho e as notas alimentam a pauta</small></h2>
-  <form class="form" id="f-cli">
-   <div><label for="cli-nome">Nome</label><input id="cli-nome" placeholder="Ex.: Studio Cachos" autocomplete="off"></div>
-   <div><label for="cli-nicho">Nicho</label><input id="cli-nicho" placeholder="Ex.: salão de cachos e crespos em Teresina" autocomplete="off"></div>
-   <div><label for="cli-ig">Instagram</label><input id="cli-ig" placeholder="@perfil" autocomplete="off"></div>
-   <div><label for="cli-obj">Objetivo principal</label><select id="cli-obj"><option>Agendamentos</option><option>Vendas</option><option>Seguidores</option><option>Autoridade</option><option>Leads</option></select></div>
-   <div class="full"><label for="cli-notas">Notas (público, oferta, tom, o que já foi postado)</label><textarea id="cli-notas" style="min-height:90px"></textarea></div>
-   <div class="full row"><button class="pri" id="cli-save">Salvar cliente</button><button type="button" class="ghost" id="cli-cancel" hidden>Cancelar edição</button></div>
-  </form>
+ <div class="win">
+  <div class="bar"><svg class="px" data-icon="folder" width="22" height="22" aria-hidden="true"></svg><h2 id="cli-title">novo_cliente</h2><i>_</i><i class="bx">x</i></div>
+  <div class="body">
+   <form class="form" id="f-cli">
+    <div><label for="cli-nome">Nome</label><input id="cli-nome" placeholder="Ex.: Studio Cachos" autocomplete="off"></div>
+    <div><label for="cli-nicho">Nicho</label><input id="cli-nicho" placeholder="Ex.: salão de cachos e crespos em Teresina" autocomplete="off"></div>
+    <div><label for="cli-ig">Instagram</label><input id="cli-ig" placeholder="@perfil" autocomplete="off"></div>
+    <div><label for="cli-obj">Objetivo principal</label><select id="cli-obj"><option>Agendamentos</option><option>Vendas</option><option>Seguidores</option><option>Autoridade</option><option>Leads</option></select></div>
+    <div class="full"><label for="cli-notas">Notas (público, oferta, tom, o que já foi postado)</label><textarea id="cli-notas" style="min-height:90px"></textarea></div>
+    <div class="full row"><button id="cli-save">Salvar cliente</button><button type="button" class="alt" id="cli-cancel" hidden>Cancelar edição</button></div>
+   </form>
+  </div>
  </div>
  <div class="clients" id="l-cli"></div>
 </section>
-
-</div>
 </main>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -250,10 +314,26 @@ const safeUrl=u=>/^https:\/\//.test(String(u||''))?String(u):'';
 const uidGen=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const hojeISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const fmtData=s=>{if(!s)return 'sem data';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'})};
-const MEU={id:'meu',nome:'Meu perfil',nicho:'marketing digital, social media, tráfego pago e edição de vídeo mobile em Teresina (PI)',obj:'Autoridade',notas:'Perfil do Emanuel Pessoa, social media, gestor de tráfego e videomaker mobile. Público: pequenos negócios locais e profissionais de beleza, cabelo, saúde e fitness.'};
-const COLS=['tarefas','posts','ideias','clientes'];
-const S={tarefas:[],posts:[],ideias:[],clientes:[]};
+
+// ícones pixel desenhados em grade
+const PAL={K:'#000',W:'#fff',B:'#1f5fff',C:'#7fd8ff',D:'#0a2a80',S:'#f2c9a0',Y:'#ffd23f',G:'#c9d3f0'};
+const ICONS={
+ home:["......KK......",".....KDDK.....","....KDDDDK....","...KDDDDDDK...","..KDDDDDDDDK..",".KDDDDDDDDDDK.","KKKKKKKKKKKKKK",".KWWWWWWWWWWK.",".KWCCWWWKKKWK.",".KWCCWWWKBKWK.",".KWWWWWWKBKWK.",".KWWWWWWKBKWK.",".KGGGGGGKBKGK.",".KKKKKKKKKKKK."],
+ star:["......KK......","......KK......",".....KCCK.....",".....KCCK.....","....KCWWCK....","KKKKKCWWCKKKKK","KCCCCWWWWCCCCK",".KKCCWWWWCCKK.","...KCWWWWCK...","...KCCWWCCK...","..KCCKKKKCCK..","..KCK....KCK..",".KCK......KCK.",".KK........KK."],
+ doc:["KKKKKKKKK.....","KWWWWWWWKK....","KWWWWWWWKWK...","KWKKKKWWKKKK..","KWWWWWWWWWWK..","KWKKKKKKKKWK..","KWWWWWWWWWWK..","KWKKKKKKWWWK..","KWWWWWWBBWWK..","KWWWWWBBBBWK..","KWWWWWWBBWWK..","KGGGGGGGGGGK..","KKKKKKKKKKKK..",".............."],
+ folder:[".KKKKK........","KYYYYYK.......","KYYYYYYKKKKKK.","KYYYYYYYYYYYYK","KKKKKKKKKKKKKK","KYYYYYYYYYYYYK","KYWWWWWWWWWWYK","KYYYYYYYYYYYYK","KYYYYYYYYYYYYK","KYYYYYYYYYYYYK","KYYYYYYYYYYYYK","KDDDDDDDDDDDDK","KKKKKKKKKKKKKK",".............."]
+};
+const iconSVG=n=>{const m=ICONS[n];let r='';m.forEach((row,y)=>[...row].forEach((c,x)=>{if(PAL[c])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${PAL[c]}"/>`}));return r};
+document.querySelectorAll('svg[data-icon]').forEach(s=>{s.setAttribute('viewBox','0 0 14 14');s.innerHTML=iconSVG(s.dataset.icon)});
+
+const COLS=['tarefas','posts','ideias','clientes','perfil'];
+const S={tarefas:[],posts:[],ideias:[],clientes:[],perfil:[]};
 let db=null,uid=null,editCli=null,editPost=null;
+const PERFIL_BASE={id:'meu',nome:'O Manu',ig:'',obj:'Autoridade',
+ bio:'Perfil do Emanuel Pessoa: social media, gestor de tráfego e videomaker mobile em Teresina (PI). Bastidores, dicas de marketing e edição no celular pra pequenos negócios.',
+ pilares:'Marketing pra negócio local, Edição mobile, Tráfego pago sem complicação, Bastidores da rotina, IA no marketing',
+ notas:'Estética retrô anos 2000, preto e azul, personagem pixel. Público: pequenos negócios locais e profissionais de beleza, cabelo, saúde e fitness.'};
+const perfil=()=>({...PERFIL_BASE,...(S.perfil.find(p=>p.id==='manu')||{}),id:'meu',nome:'O Manu'});
 
 const LS='central-emanuel-v1';
 try{const o=JSON.parse(localStorage.getItem(LS)||'{}');COLS.forEach(k=>{if(Array.isArray(o[k]))S[k]=o[k]})}catch(e){}
@@ -269,9 +349,9 @@ function del(col,id){
  S[col]=S[col].filter(x=>x.id!==id);saveLocal();render();
  if(db&&uid)db.doc('data/users/'+uid+'/lists/'+col+'/'+id).delete().catch(()=>{});
 }
-let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');e.style.pointerEvents='none';clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
 
-const clientes=()=>[MEU,...S.clientes];
+const clientes=()=>[{...perfil(),nicho:perfil().bio},...S.clientes];
 const cliNome=id=>(clientes().find(c=>c.id===id)||{nome:'Sem cliente'}).nome;
 
 function fillSelects(){
@@ -279,30 +359,43 @@ function fillSelects(){
  for(const id of['tar-cli','p-cli','post-cli']){const s=$(id),v=s.value;s.innerHTML=opts;if([...s.options].some(o=>o.value===v))s.value=v}
 }
 
+const filaLi=(p,hoje,showCli)=>`<li><div class="grow"><div><span class="chip ${esc(p.fmt)}">${esc(p.fmt)}</span> ${esc(p.tema||'Sem tema')}</div><div class="meta">${showCli?esc(cliNome(p.cli))+' · ':''}${esc(fmtData(p.data))}${p.data&&p.data<hoje&&p.st!=='Publicado'?' · atrasado':''} · ${esc(p.st)}</div></div><button class="sm alt" data-edit-post="${esc(p.id)}">Abrir</button>${p.st!=='Publicado'?`<button class="sm ice" data-pub="${esc(p.id)}" aria-label="Marcar como publicado">Feito</button>`:''}</li>`;
+
 function render(){
  fillSelects();
+ const hoje=hojeISO();
  const abertas=S.tarefas.filter(t=>!t.feito);
  const fila=S.posts.filter(p=>p.st!=='Publicado').sort((a,b)=>(a.data||'9').localeCompare(b.data||'9'));
  $('n-tar').textContent=abertas.length;$('n-fila').textContent=fila.length;$('n-cli').textContent=S.clientes.length;
- const hoje=hojeISO(),deHoje=fila.filter(p=>p.data===hoje).length,atras=fila.filter(p=>p.data&&p.data<hoje).length;
- const partes=[];
- partes.push(abertas.length?`${abertas.length} ${abertas.length>1?'pendências esperando':'pendência esperando'} por você`:'nenhuma pendência aberta');
- partes.push(deHoje?`${deHoje} ${deHoje>1?'posts marcados':'post marcado'} pra hoje`:'nenhum post marcado pra hoje');
+ const deHoje=fila.filter(p=>p.data===hoje).length,atras=fila.filter(p=>p.data&&p.data<hoje).length;
+ const partes=[abertas.length?`${abertas.length} ${abertas.length>1?'pendências esperando':'pendência esperando'} por você`:'nenhuma pendência aberta',deHoje?`${deHoje} ${deHoje>1?'posts marcados':'post marcado'} pra hoje`:'nenhum post marcado pra hoje'];
  if(atras)partes.push(`${atras} atrasado${atras>1?'s':''}`);
  $('resumo').textContent=partes.join(', ').replace(/^./,c=>c.toUpperCase())+'.';
- $('tar-sub').textContent=S.tarefas.length?`${S.tarefas.length-abertas.length} de ${S.tarefas.length} feitas`:'';
+ $('fala').textContent=atras?'tem post atrasado!':deHoje?'hoje tem post, bora!':abertas.length?'café e foco ☕':'tudo em dia ★';
+ $('tar-sub').textContent=S.tarefas.length?`${S.tarefas.length-abertas.length}/${S.tarefas.length}`:'';
 
  const tar=[...abertas,...S.tarefas.filter(t=>t.feito)];
- $('l-tar').innerHTML=tar.length?tar.map(t=>`<li class="${t.feito?'done':''}"><input type="checkbox" class="tick" data-t="${esc(t.id)}" ${t.feito?'checked':''} aria-label="Concluir: ${esc(t.txt)}"><div class="grow"><div>${esc(t.txt)}</div><div class="meta">${esc(cliNome(t.cli))}</div></div><button class="x" data-del="tarefas" data-id="${esc(t.id)}" aria-label="Apagar">×</button></li>`).join(''):'<li class="empty">Sem pendências. Anote acima o que precisa sair hoje.</li>';
+ $('l-tar').innerHTML=tar.length?tar.map(t=>`<li class="${t.feito?'done':''}"><input type="checkbox" class="tick" data-t="${esc(t.id)}" ${t.feito?'checked':''} aria-label="Concluir: ${esc(t.txt)}"><div class="grow"><div>${esc(t.txt)}</div><div class="meta">${esc(cliNome(t.cli))}</div></div><button class="x" data-del="tarefas" data-id="${esc(t.id)}" aria-label="Apagar">x</button></li>`).join(''):'<li class="empty">Sem pendências. Anote acima o que precisa sair hoje.</li>';
 
- $('l-fila').innerHTML=fila.length?fila.map(p=>`<li><div class="grow"><div><span class="chip ${esc(p.fmt)}">${esc(p.fmt)}</span> ${esc(p.tema||'Sem tema')}</div><div class="meta">${esc(cliNome(p.cli))} · ${esc(fmtData(p.data))}${p.data&&p.data<hoje?' · atrasado':''} · ${esc(p.st)}</div></div><button class="sm ghost" data-edit-post="${esc(p.id)}">Abrir</button><button class="sm lime" data-pub="${esc(p.id)}" aria-label="Marcar como publicado">Publicado</button></li>`).join(''):'<li class="empty">Fila vazia. Gere uma pauta ou crie um post.</li>';
+ $('l-fila').innerHTML=fila.length?fila.map(p=>filaLi(p,hoje,true)).join(''):'<li class="empty">Fila vazia. Gere uma pauta ou crie um post.</li>';
 
  const ide=[...S.ideias].sort((a,b)=>b.t-a.t);
- $('l-ideias').innerHTML=ide.length?ide.map(i=>`<li><div class="grow"><div>${esc(i.txt)}</div><div class="meta">${esc(i.cli?cliNome(i.cli):'')}</div></div><button class="sm ghost" data-ide-post="${esc(i.id)}">Virar post</button><button class="x" data-del="ideias" data-id="${esc(i.id)}" aria-label="Apagar">×</button></li>`).join(''):'<li class="empty">Nenhuma ideia guardada ainda.</li>';
+ $('l-ideias').innerHTML=ide.length?ide.map(i=>`<li><div class="grow"><div>${esc(i.txt)}</div><div class="meta">${esc(i.cli?cliNome(i.cli):'')}</div></div><button class="sm alt" data-ide-post="${esc(i.id)}">Virar post</button><button class="x" data-del="ideias" data-id="${esc(i.id)}" aria-label="Apagar">x</button></li>`).join(''):'<li class="empty">Nenhuma ideia guardada ainda.</li>';
 
- $('l-cli').innerHTML=S.clientes.length?S.clientes.map(c=>{const n=S.posts.filter(p=>p.cli===c.id&&p.st!=='Publicado').length,pub=S.posts.filter(p=>p.cli===c.id&&p.st==='Publicado').length,t=S.tarefas.filter(x=>x.cli===c.id&&!x.feito).length;return `<article class="client"><h3>${esc(c.nome)}</h3><div class="n">${esc(c.nicho)}${c.ig?' · '+esc(c.ig):''}</div><div class="nums"><div><b>${n}</b>na fila</div><div><b>${pub}</b>publicados</div><div><b>${t}</b>pendências</div></div><span class="chip">${esc(c.obj)}</span><div class="row" style="margin-top:12px"><button class="sm pri" data-pauta="${esc(c.id)}">Pauta</button><button class="sm ghost" data-edit-cli="${esc(c.id)}">Editar</button><button class="sm ghost" data-del="clientes" data-id="${esc(c.id)}">Apagar</button></div></article>`}).join(''):'<div class="empty">Cadastre seus clientes aqui. O nicho e as notas de cada um entram no pedido de pauta ao Claude.</div>';
+ // perfil do Manu
+ const pf=perfil();
+ $('m-handle').textContent=pf.ig||'O Manu';
+ $('m-bio').textContent=pf.bio;
+ $('m-pil').innerHTML=String(pf.pilares||'').split(',').map(s=>s.trim()).filter(Boolean).map(s=>`<span class="chip">${esc(s)}</span>`).join('');
+ const meus=S.posts.filter(p=>p.cli==='meu').sort((a,b)=>(a.st==='Publicado')-(b.st==='Publicado')||(a.data||'9').localeCompare(b.data||'9'));
+ $('m-fila').textContent=meus.filter(p=>p.st!=='Publicado').length;$('m-pub').textContent=meus.filter(p=>p.st==='Publicado').length;
+ $('m-ide').textContent=S.ideias.filter(i=>!i.cli||i.cli==='meu').length;$('m-tar').textContent=abertas.filter(t=>t.cli==='meu').length;
+ $('l-meus').innerHTML=meus.length?meus.map(p=>filaLi(p,hoje,false)).join(''):'<li class="empty">Nenhum post do Manu ainda. Gere a pauta do Manu pra começar.</li>';
+
+ $('l-cli').innerHTML=S.clientes.length?S.clientes.map(c=>{const n=S.posts.filter(p=>p.cli===c.id&&p.st!=='Publicado').length,pub=S.posts.filter(p=>p.cli===c.id&&p.st==='Publicado').length,t=S.tarefas.filter(x=>x.cli===c.id&&!x.feito).length;return `<article class="win client"><div class="bar"><svg class="px" viewBox="0 0 14 14" width="22" height="22" aria-hidden="true">${iconSVG('folder')}</svg><h2>${esc(c.nome)}</h2><i class="bx">x</i></div><div class="body"><h3>${esc(c.nome)}</h3><div class="n">${esc(c.nicho)}${c.ig?' · '+esc(c.ig):''}</div><div class="nums"><div><b>${n}</b>na fila</div><div><b>${pub}</b>publicados</div><div><b>${t}</b>pendências</div></div><span class="chip">${esc(c.obj)}</span><div class="row" style="margin-top:12px"><button class="sm" data-pauta="${esc(c.id)}">Pauta</button><button class="sm alt" data-edit-cli="${esc(c.id)}">Editar</button><button class="sm alt" data-del="clientes" data-id="${esc(c.id)}">Apagar</button></div></div></article>`}).join(''):'<div class="empty">Cadastre seus clientes aqui. O nicho e as notas de cada um entram no pedido de pauta ao Claude.</div>';
 }
 
+const VIEWS=['hoje','manu','pauta','post','clientes'];
 function go(v){
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
@@ -310,16 +403,16 @@ function go(v){
  scrollTo(0,0);
 }
 
-function saud(){
- const h=new Date().getHours();
- const s=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
- $('saud').innerHTML=`${s}, <em>Emanuel</em>`;
- const d=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
- $('hoje-data').textContent=d.charAt(0).toUpperCase()+d.slice(1);
+function tick(){
+ const d=new Date(),h=d.getHours();
+ $('saud').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', Emanuel';
+ $('relogio').textContent=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · Teresina';
+ const s=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+ $('hoje-data').textContent=s.charAt(0).toUpperCase()+s.slice(1);
 }
 
 document.addEventListener('click',e=>{
- const b=e.target.closest('button,input');if(!b)return;
+ const b=e.target.closest('button,input,[data-v]');if(!b)return;
  if(b.dataset.v){go(b.dataset.v);return}
  if(b.dataset.go){$(b.dataset.go).scrollIntoView({behavior:'smooth',block:'start'});return}
  if(b.dataset.t){const t=S.tarefas.find(x=>x.id===b.dataset.t);if(t)put('tarefas',{...t,feito:b.checked});return}
@@ -327,15 +420,16 @@ document.addEventListener('click',e=>{
  if(b.dataset.pub){const p=S.posts.find(x=>x.id===b.dataset.pub);if(p){put('posts',{...p,st:'Publicado'});toast('Marcado como publicado')}return}
  if(b.dataset.editPost){const p=S.posts.find(x=>x.id===b.dataset.editPost);if(p)openPost(p);return}
  if(b.dataset.idePost){const i=S.ideias.find(x=>x.id===b.dataset.idePost);if(i)openPost({cli:i.cli||'meu',fmt:i.fmt||'Reels',tema:i.txt,rot:i.rot||'',st:'Ideia'});return}
- if(b.dataset.editCli){const c=S.clientes.find(x=>x.id===b.dataset.editCli);if(c){editCli=c.id;$('cli-nome').value=c.nome;$('cli-nicho').value=c.nicho;$('cli-ig').value=c.ig||'';$('cli-obj').value=c.obj;$('cli-notas').value=c.notas||'';$('cli-cancel').hidden=false;$('cli-save').textContent='Salvar alterações';scrollTo(0,0)}return}
+ if(b.dataset.editCli){const c=S.clientes.find(x=>x.id===b.dataset.editCli);if(c){editCli=c.id;$('cli-nome').value=c.nome;$('cli-nicho').value=c.nicho;$('cli-ig').value=c.ig||'';$('cli-obj').value=c.obj;$('cli-notas').value=c.notas||'';$('cli-cancel').hidden=false;$('cli-save').textContent='Salvar alterações';$('cli-title').textContent='editar_cliente';scrollTo(0,0)}return}
  if(b.dataset.pauta){go('pauta');$('p-cli').value=b.dataset.pauta;return}
 });
+document.querySelector('.hero .stage').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go('manu')}});
 
 let undoT;
 function showUndo(col,it){
- if(!it)return;const e=$('toast');e.innerHTML='Apagado. <button class="sm lime" id="undo" style="margin-left:8px;pointer-events:auto">Desfazer</button>';e.classList.add('on');e.style.pointerEvents='auto';
+ if(!it)return;const e=$('toast');e.innerHTML='Apagado <button class="sm ice" id="undo">Desfazer</button>';e.classList.add('on');e.style.pointerEvents='auto';
  $('undo').onclick=()=>{put(col,it);e.classList.remove('on');e.style.pointerEvents='none'};
- clearTimeout(undoT);undoT=setTimeout(()=>{e.classList.remove('on');e.style.pointerEvents='none'},5000);
+ clearTimeout(tt);clearTimeout(undoT);undoT=setTimeout(()=>{e.classList.remove('on');e.style.pointerEvents='none'},5000);
 }
 
 $('f-tar').addEventListener('submit',e=>{e.preventDefault();const t=$('tar-txt').value.trim();if(!t)return;put('tarefas',{id:uidGen(),txt:t,cli:$('tar-cli').value,feito:false,t:Date.now()});$('tar-txt').value=''});
@@ -344,57 +438,68 @@ $('f-ideia').addEventListener('submit',e=>{e.preventDefault();const t=$('ideia-t
 $('f-cli').addEventListener('submit',e=>{e.preventDefault();const nome=$('cli-nome').value.trim();if(!nome){$('cli-nome').focus();return}
  put('clientes',{id:editCli||uidGen(),nome,nicho:$('cli-nicho').value.trim(),ig:$('cli-ig').value.trim(),obj:$('cli-obj').value,notas:$('cli-notas').value.trim(),t:Date.now()});
  toast(editCli?'Cliente atualizado':'Cliente cadastrado');resetCli()});
-function resetCli(){editCli=null;$('f-cli').reset();$('cli-cancel').hidden=true;$('cli-save').textContent='Salvar cliente'}
+function resetCli(){editCli=null;$('f-cli').reset();$('cli-cancel').hidden=true;$('cli-save').textContent='Salvar cliente';$('cli-title').textContent='novo_cliente'}
 $('cli-cancel').onclick=resetCli;
+
+// perfil
+$('m-edit').onclick=()=>{const p=perfil();$('pf-ig').value=p.ig;$('pf-obj').value=p.obj;$('pf-bio').value=p.bio;$('pf-pil').value=p.pilares;$('pf-notas').value=p.notas;$('w-medit').hidden=false;$('pf-ig').focus()};
+$('pf-cancel').onclick=()=>{$('w-medit').hidden=true};
+$('f-perfil').addEventListener('submit',e=>{e.preventDefault();let ig=$('pf-ig').value.trim();if(ig&&ig[0]!=='@')ig='@'+ig;
+ put('perfil',{id:'manu',ig,obj:$('pf-obj').value,bio:$('pf-bio').value.trim()||PERFIL_BASE.bio,pilares:$('pf-pil').value.trim(),notas:$('pf-notas').value.trim(),t:Date.now()});
+ $('w-medit').hidden=true;toast('Perfil salvo')});
+$('m-novo').onclick=()=>openPost({cli:'meu',fmt:'Reels',st:'Ideia'});
 
 function openPost(p){
  editPost=p.id||null;go('post');
  $('post-cli').value=p.cli||'meu';$('post-fmt').value=p.fmt||'Reels';$('post-data').value=p.data||hojeISO();$('post-st').value=p.st||'Ideia';
  $('post-tema').value=p.tema||'';$('post-rot').value=p.rot||'';
- $('post-mode').textContent=editPost?'editando post da fila':'vai direto pra fila';
+ $('post-mode').textContent=editPost?'editar_post.txt':'novo_post.txt';
 }
 $('f-post').addEventListener('submit',e=>{e.preventDefault();const tema=$('post-tema').value.trim();if(!tema){$('post-tema').focus();return}
  put('posts',{id:editPost||uidGen(),cli:$('post-cli').value,fmt:$('post-fmt').value,data:$('post-data').value,st:$('post-st').value,tema,rot:$('post-rot').value,t:Date.now()});
- toast(editPost?'Post atualizado':'Post salvo na fila');clearPost();go('hoje')});
-function clearPost(){editPost=null;$('f-post').reset();$('post-data').value=hojeISO();$('post-mode').textContent='vai direto pra fila';$('post-status').textContent=''}
+ const cli=$('post-cli').value;toast(editPost?'Post atualizado':'Post salvo na fila');clearPost();go(cli==='meu'?'manu':'hoje')});
+function clearPost(){editPost=null;$('f-post').reset();$('post-data').value=hojeISO();$('post-mode').textContent='novo_post.txt';$('post-status').textContent=''}
 $('post-clear').onclick=clearPost;
 $('post-copy').onclick=async()=>{try{await navigator.clipboard.writeText($('post-tema').value+'\n\n'+$('post-rot').value);toast('Texto copiado')}catch(e){toast('Não deu pra copiar, selecione o texto')}};
 
 // ---- Claude ----
 let sample=null;
 const REGRAS='Regras de escrita: português do Brasil, fale com a pessoa no singular ("você"), nunca "gente" ou "vocês". Não use travessões. No máximo 2 ou 3 emojis e só se fizerem sentido. Linguagem simples e direta. Nada genérico.';
-function cliInfo(id){const c=clientes().find(x=>x.id===id)||MEU;return `Cliente: ${c.nome}. Nicho: ${c.nicho||'não informado'}. Objetivo principal: ${c.obj||'não informado'}. Notas: ${c.notas||'nenhuma'}.`}
+function cliInfo(id){
+ if(id==='meu'){const p=perfil();return `Perfil próprio do criador: O Manu${p.ig?' ('+p.ig+')':''}. Sobre: ${p.bio}. Pilares de conteúdo: ${p.pilares||'não informado'}. Objetivo principal: ${p.obj}. Notas: ${p.notas||'nenhuma'}.`}
+ const c=S.clientes.find(x=>x.id===id)||{};return `Cliente: ${c.nome||'não informado'}. Nicho: ${c.nicho||'não informado'}. Objetivo principal: ${c.obj||'não informado'}. Notas: ${c.notas||'nenhuma'}.`}
 
 $('p-go').onclick=async()=>{
- if(!sample){$('p-status').textContent='O pedido ao Claude só funciona com a página aberta no claude.ai.';return}
+ if(!sample){$('p-status').textContent='> o pedido ao Claude só funciona com a página aberta no claude.ai';return}
  const cli=$('p-cli').value,extra=$('p-extra').value.trim();
  const ja=S.posts.filter(p=>p.cli===cli).slice(-15).map(p=>p.tema).join('; ');
- const btn=$('p-go');btn.disabled=true;$('p-status').textContent='Pesquisando tendências e montando a pauta… pode levar até um minuto.';
+ const btn=$('p-go');btn.disabled=true;$('p-status').textContent='> pesquisando tendências e montando a pauta... pode levar até um minuto';
  const prompt=`Você é o agente de conteúdo de um social media brasileiro. Hoje é ${new Date().toLocaleDateString('pt-BR')}.
 ${cliInfo(cli)}
 ${extra?'Foco de hoje: '+extra+'.':''}
-${ja?'Temas já usados com este cliente (não repita): '+ja+'.':''}
-Pesquise na web o que está em alta agora no Instagram e TikTok no Brasil (trends, formatos, áudios, assuntos) e o que mudou recentemente no algoritmo, e monte a pauta de hoje para este cliente.
+${ja?'Temas já usados com este perfil (não repita): '+ja+'.':''}
+Pesquise na web o que está em alta agora no Instagram e TikTok no Brasil (trends, formatos, áudios, assuntos) e o que mudou recentemente no algoritmo, e monte a pauta de hoje para este perfil.
 ${REGRAS}
 Responda só com JSON neste formato:
-{"radar":[{"titulo":"novidade ou trend em alta, curta","porque":"por que importa pra esse cliente, 1 frase","url":"https://fonte"}],
+{"radar":[{"titulo":"novidade ou trend em alta, curta","porque":"por que importa pra esse perfil, 1 frase","url":"https://fonte"}],
 "ideias":[{"formato":"Reels|Carrossel|Stories|TikTok","titulo":"tema curto","gancho":"frase exata dos 3 primeiros segundos ou do slide 1","roteiro":"desenvolvimento em 3 a 5 frases curtas, com texto na tela e cena sugerida","cta":"chamada pra ação","objetivo":"alcance|engajamento|salvamentos|seguidores|leads|vendas","fonte":"https://link de referência, se houver"}]}
 Traga 3 itens no radar e 4 ideias com formatos diferentes entre si, sendo pelo menos uma fora do óbvio. Use só URLs reais que você encontrou.`;
  try{
   const lim=await sample.limits().catch(()=>({}));
   const r=await sample.json(prompt,{webSearch:!!lim.webSearch,modelTier:'default'});
-  showPauta(r,cli);$('p-status').textContent=lim.webSearch?'Pauta pronta, com pesquisa na web.':'Pauta pronta. A pesquisa na web não está disponível aqui, então as tendências vêm da memória do Claude: confira antes de usar.';
+  showPauta(r,cli);$('p-status').textContent=lim.webSearch?'> pauta pronta, com pesquisa na web':'> pauta pronta. a pesquisa na web não está disponível aqui, então as tendências vêm da memória do Claude: confira antes de usar';
  }catch(err){
-  $('p-status').textContent=err&&err.code==='rate_limited'?'Limite de pedidos atingido. Tente de novo em alguns minutos.':err&&err.code==='not_granted'?'Sem permissão para pedir ao Claude nesta visualização.':'Não consegui gerar a pauta agora. Tente de novo.';
+  $('p-status').textContent=err&&err.code==='rate_limited'?'> limite de pedidos atingido. tente de novo em alguns minutos':err&&err.code==='not_granted'?'> sem permissão para pedir ao Claude nesta visualização':'> não consegui gerar a pauta agora. tente de novo';
  }finally{btn.disabled=false}
 };
 let pautaAtual=[];
 function showPauta(r,cli){
  const rad=Array.isArray(r&&r.radar)?r.radar:[],ide=Array.isArray(r&&r.ideias)?r.ideias:[];
- $('radar-h').hidden=!rad.length;
- $('radar').innerHTML=rad.map(x=>{const u=safeUrl(x.url);return u?`<a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(x.titulo)}</b>${esc(x.porque)}</a>`:`<div class="r"><b>${esc(x.titulo)}</b>${esc(x.porque)}</div>`}).join('');
+ $('w-radar').hidden=!rad.length;
+ $('radar').innerHTML=rad.map(x=>{const u=safeUrl(x.url);return u?`<a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(x.titulo)}</b>${esc(x.porque)}</a>`:`<div><b>${esc(x.titulo)}</b>${esc(x.porque)}</div>`}).join('');
+ if(rad.length)$('tk').textContent=rad.map(x=>'★ '+String(x.titulo||'')).join('   ')+'   ★';
  pautaAtual=ide.map(i=>({...i,cli}));
- $('ideas').innerHTML=pautaAtual.map((i,n)=>{const u=safeUrl(i.fonte);return `<article class="idea"><div class="row"><span class="chip ${esc(i.formato)}">${esc(i.formato)}</span><span class="chip">${esc(i.objetivo)}</span></div><h3>${esc(i.titulo)}</h3><div class="hook"><b>Gancho</b>${esc(i.gancho)}</div><p>${esc(i.roteiro)}</p><p><b>CTA:</b> ${esc(i.cta)}</p>${u?`<p class="src">Referência: <a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\/(www\.)?/,'').slice(0,48))}</a></p>`:''}<div class="acts"><button class="sm pri" data-pp="${n}">Virar post</button><button class="sm ghost" data-pi="${n}">Guardar ideia</button></div></article>`}).join('');
+ $('ideas').innerHTML=pautaAtual.map((i,n)=>{const u=safeUrl(i.fonte);return `<article class="win idea"><div class="bar"><h2>ideia_${n+1}.txt</h2><i>_</i><i class="bx">x</i></div><div class="body"><div class="row"><span class="chip ${esc(i.formato)}">${esc(i.formato)}</span><span class="chip">${esc(i.objetivo)}</span></div><h3>${esc(i.titulo)}</h3><div class="hook"><b>Gancho</b>${esc(i.gancho)}</div><p>${esc(i.roteiro)}</p><p><b>CTA:</b> ${esc(i.cta)}</p>${u?`<p class="src">Referência: <a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\/(www\.)?/,'').slice(0,48))}</a></p>`:''}<div class="acts"><button class="sm" data-pp="${n}">Virar post</button><button class="sm alt" data-pi="${n}">Guardar ideia</button></div></div></article>`}).join('');
 }
 $('ideas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=pautaAtual[b.dataset.pp??b.dataset.pi];if(!i)return;
  const rot=`Gancho: ${i.gancho}\n\n${i.roteiro}\n\nCTA: ${i.cta}${safeUrl(i.fonte)?'\n\nReferência: '+i.fonte:''}`;
@@ -404,9 +509,9 @@ $('ideas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 });
 
 $('post-ai').onclick=async()=>{
- if(!sample){$('post-status').textContent='O pedido ao Claude só funciona com a página aberta no claude.ai.';return}
- const tema=$('post-tema').value.trim();if(!tema){$('post-tema').focus();$('post-status').textContent='Escreva o tema primeiro.';return}
- const btn=$('post-ai');btn.disabled=true;$('post-status').textContent='Escrevendo…';
+ if(!sample){$('post-status').textContent='> o pedido ao Claude só funciona com a página aberta no claude.ai';return}
+ const tema=$('post-tema').value.trim();if(!tema){$('post-tema').focus();$('post-status').textContent='> escreva o tema primeiro';return}
+ const btn=$('post-ai');btn.disabled=true;$('post-status').textContent='> escrevendo...';
  const base=$('post-rot').value.trim();
  const prompt=`Escreva a legenda de um post de ${$('post-fmt').value} para Instagram.
 ${cliInfo($('post-cli').value)}
@@ -414,19 +519,20 @@ Tema e gancho: ${tema}
 ${base?'Roteiro ou rascunho para usar como base:\n'+base:''}
 ${REGRAS}
 Estrutura: primeira linha forte que prende, texto curto com palavras-chave que a pessoa digitaria na busca do Instagram, CTA no final e de 3 a 5 hashtags enxutas. Responda só com a legenda, sem comentários.`;
+ const junta=t=>(base?base+'\n\nLegenda:\n':'')+t;
  try{
-  const r=await sample(prompt,{modelTier:'default',onText:({text})=>{$('post-rot').value=(base?base+'\n\n— Legenda —\n':'')+text}});
-  $('post-rot').value=(base?base+'\n\nLegenda:\n':'')+r.text;$('post-status').textContent='Legenda pronta. Revise e salve na fila.';
- }catch(err){$('post-status').textContent=err&&err.code==='rate_limited'?'Limite de pedidos atingido. Tente mais tarde.':'Não consegui escrever agora.';if(err&&err.text)$('post-rot').value=(base?base+'\n\nLegenda:\n':'')+err.text}
+  const r=await sample(prompt,{modelTier:'default',onText:({text})=>{$('post-rot').value=junta(text)}});
+  $('post-rot').value=junta(r.text);$('post-status').textContent='> legenda pronta. revise e salve na fila';
+ }catch(err){$('post-status').textContent=err&&err.code==='rate_limited'?'> limite de pedidos atingido. tente mais tarde':'> não consegui escrever agora';if(err&&err.text)$('post-rot').value=junta(err.text)}
  finally{btn.disabled=false}
 };
 
 addEventListener('claude:export',e=>{e.detail.setRows('#l-fila',S.posts.map(p=>({Cliente:cliNome(p.cli),Formato:p.fmt,Data:p.data,Status:p.st,Tema:p.tema,Texto:p.rot})))});
-addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(['hoje','pauta','post','clientes'].includes(v))go(v)});
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.includes(v))go(v)});
 
-saud();$('post-data').value=hojeISO();render();
-{const v=location.hash.slice(1);if(['pauta','post','clientes'].includes(v))go(v)}
-setInterval(saud,600000);
+tick();$('post-data').value=hojeISO();render();
+{const v=location.hash.slice(1);if(VIEWS.includes(v)&&v!=='hoje')go(v)}
+setInterval(tick,20000);
 
 (async()=>{
  const c=window.claude;if(!c)return;
@@ -440,10 +546,10 @@ setInterval(saud,600000);
    db.collection('data/users/'+uid+'/lists/'+k).onSnapshot(snap=>{
     const rows=snap.docs.map(x=>({...x.data()}));
     if(!rows.length&&snap.metadata&&snap.metadata.fromCache)return;
-    // envia pra nuvem o que foi criado só neste navegador antes de conectar
     const ids=new Set(rows.map(r=>r.id));
-    const soLocal=S[k].filter(r=>r&&r.id&&!ids.has(r.id)&&!r._sync);
-    if(!snap.metadata?.fromCache&&soLocal.length&&!localStorage.getItem(LS+'-up-'+k)){soLocal.forEach(r=>db.doc('data/users/'+uid+'/lists/'+k+'/'+r.id).set(r).catch(()=>{}));try{localStorage.setItem(LS+'-up-'+k,'1')}catch(e){}rows.push(...soLocal)}
+    const soLocal=S[k].filter(r=>r&&r.id&&!ids.has(r.id));
+    let up=null;try{up=localStorage.getItem(LS+'-up-'+k)}catch(e){}
+    if(!(snap.metadata&&snap.metadata.fromCache)&&soLocal.length&&!up){soLocal.forEach(r=>db.doc('data/users/'+uid+'/lists/'+k+'/'+r.id).set(r).catch(()=>{}));try{localStorage.setItem(LS+'-up-'+k,'1')}catch(e){}rows.push(...soLocal)}
     S[k]=rows;saveLocal();render();
    },()=>{});
   }
